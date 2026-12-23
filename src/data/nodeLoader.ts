@@ -2,10 +2,12 @@ import { KnowledgeNode } from '../types/curriculum';
 import { Lang } from '../store/i18n';
 
 const ZH_LOADERS: Record<string, () => Promise<KnowledgeNode>> = {
+  'HS-SET-THEORY': () => import('./nodes/hsSetTheory').then((m) => m.hsSetTheory),
   'HS-DIAG-ALGEBRA': () => import('./nodes/hsDiagAlgebra').then((m) => m.hsDiagAlgebra),
   'HS-EXP-LOG': () => import('./nodes/hsExpLog').then((m) => m.hsExpLog),
   'HS-TRIG-UNIT-CIRCLE': () => import('./nodes/hsTrigUnitCircle').then((m) => m.hsTrigUnitCircle),
   'HS-FUNC-COMPOSITION': () => import('./nodes/hsFuncComposition').then((m) => m.hsFuncComposition),
+  'HS-EXPECTED-VALUE': () => import('./nodes/hsExpectedValue').then((m) => m.hsExpectedValue),
   'C1-COBWEB-EQUILIBRIA': () => import('./nodes/c1CobwebEquilibria').then((m) => m.c1CobwebEquilibria),
   'C1-LIMIT-DERIVATIVE-INTUITION': () => import('./nodes/c1LimitDerivativeIntuition').then((m) => m.c1LimitDerivativeIntuition),
   'C1-LIMIT-SQUEEZE': () => import('./nodes/c1LimitSqueeze').then((m) => m.c1LimitSqueeze),
@@ -18,6 +20,7 @@ const ZH_LOADERS: Record<string, () => Promise<KnowledgeNode>> = {
   'C1-ANTIDERIVATIVE': () => import('./nodes/c1Antiderivative').then((m) => m.c1Antiderivative),
   'C1-INTEGRAL-FTC': () => import('./nodes/c1IntegralFtc').then((m) => m.c1IntegralFtc),
   'C1-INTEGRAL-TECHNIQUES': () => import('./nodes/c1IntegralTechniques').then((m) => m.c1IntegralTechniques),
+  'C1-VOLUME-WASHER-SHELL': () => import('./nodes/c1VolumeWasherShell').then((m) => m.c1VolumeWasherShell),
   'C2-IMPROPER-INTEGRAL': () => import('./nodes/c2ImproperIntegral').then((m) => m.c2ImproperIntegral),
   'C2-ODE-LOGISTIC-EULER': () => import('./nodes/c2OdeLogisticEuler').then((m) => m.c2OdeLogisticEuler),
   'C2-PHASE-PLANE-NULLCLINES': () => import('./nodes/c2PhasePlaneNullclines').then((m) => m.c2PhasePlaneNullclines),
@@ -29,10 +32,12 @@ const ZH_LOADERS: Record<string, () => Promise<KnowledgeNode>> = {
 };
 
 const EN_LOADERS: Record<string, () => Promise<KnowledgeNode>> = {
+  'HS-SET-THEORY': () => import('./nodes_en/hsSetTheory').then((m) => m.hsSetTheory),
   'HS-DIAG-ALGEBRA': () => import('./nodes_en/hsDiagAlgebra').then((m) => m.hsDiagAlgebra),
   'HS-EXP-LOG': () => import('./nodes_en/hsExpLog').then((m) => m.hsExpLog),
   'HS-TRIG-UNIT-CIRCLE': () => import('./nodes_en/hsTrigUnitCircle').then((m) => m.hsTrigUnitCircle),
   'HS-FUNC-COMPOSITION': () => import('./nodes_en/hsFuncComposition').then((m) => m.hsFuncComposition),
+  'HS-EXPECTED-VALUE': () => import('./nodes_en/hsExpectedValue').then((m) => m.hsExpectedValue),
   'C1-COBWEB-EQUILIBRIA': () => import('./nodes_en/c1CobwebEquilibria').then((m) => m.c1CobwebEquilibria),
   'C1-LIMIT-DERIVATIVE-INTUITION': () => import('./nodes_en/c1LimitDerivativeIntuition').then((m) => m.c1LimitDerivativeIntuition),
   'C1-LIMIT-SQUEEZE': () => import('./nodes_en/c1LimitSqueeze').then((m) => m.c1LimitSqueeze),
@@ -45,6 +50,7 @@ const EN_LOADERS: Record<string, () => Promise<KnowledgeNode>> = {
   'C1-ANTIDERIVATIVE': () => import('./nodes_en/c1Antiderivative').then((m) => m.c1Antiderivative),
   'C1-INTEGRAL-FTC': () => import('./nodes_en/c1IntegralFtc').then((m) => m.c1IntegralFtc),
   'C1-INTEGRAL-TECHNIQUES': () => import('./nodes_en/c1IntegralTechniques').then((m) => m.c1IntegralTechniques),
+  'C1-VOLUME-WASHER-SHELL': () => import('./nodes_en/c1VolumeWasherShell').then((m) => m.c1VolumeWasherShell),
   'C2-IMPROPER-INTEGRAL': () => import('./nodes_en/c2ImproperIntegral').then((m) => m.c2ImproperIntegral),
   'C2-ODE-LOGISTIC-EULER': () => import('./nodes_en/c2OdeLogisticEuler').then((m) => m.c2OdeLogisticEuler),
   'C2-PHASE-PLANE-NULLCLINES': () => import('./nodes_en/c2PhasePlaneNullclines').then((m) => m.c2PhasePlaneNullclines),

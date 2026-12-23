@@ -150,10 +150,9 @@ onRecord(nodeId, q.id, ok);
 return (
 <div className="card">
 <div style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.4rem', marginBottom: '0.45rem' }}>
-<div style={{ display: 'flex', gap: '0.35rem', flexWrap: 'wrap' }}>
+<div style={{ display: 'flex', gap: '0.45rem', alignItems: 'center', flexWrap: 'wrap' }}>
 <span className="badge badge-c1">#{index}</span>
-<span className="badge badge-ext">{q.questionType}</span>
-<span className="badge badge-p1">{q.difficulty}</span>
+<span style={{ fontSize: '0.82rem', color: 'var(--text-muted)' }}>{q.questionType}</span>
 {isWrong && <span className="badge badge-p0">錯題待複習</span>}
 </div>
 <Link to={`/module/${nodeId}`} style={{ fontSize: '0.84rem' }}>

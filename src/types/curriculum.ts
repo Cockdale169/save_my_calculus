@@ -130,7 +130,10 @@ export type EvolutionDiagramType =
 | 'euler-steps'
 | 'antiderivative-family'
 | 'lhopital-zoom'
-| 'extrema-mvt';
+| 'extrema-mvt'
+| 'bayes-flow'
+| 'venn-operations'
+| 'washer-shell-3d';
 export interface MathEvolutionDeepDive {
 title: string;
 diagramType: EvolutionDiagramType;
@@ -160,6 +163,38 @@ isCorrect: boolean;
 feedback: string;
 }[];
 }
+export interface MethodComparisonRow {
+dimension: string;
+leftValue: string;
+rightValue: string;
+}
+export interface MethodComparison {
+badge: string;
+title: string;
+subtitle: string;
+diagramType?: 'euler-vs-newton' | 'riemann-modern' | 'bayes-update' | 'set-bridge' | 'washer-vs-shell';
+leftName: string;
+rightName: string;
+sharedCore: string;
+rows: MethodComparisonRow[];
+whenToUseLeft: {
+title: string;
+triggers: string[];
+summary: string;
+};
+whenToUseRight: {
+title: string;
+triggers: string[];
+summary: string;
+};
+quickTip: string;
+}
+export interface MediaItem {
+src: string;
+title: string;
+caption: string;
+credit?: string;
+}
 export interface KnowledgeNode {
 id: string;
 moduleId: string;
@@ -186,6 +221,8 @@ juniorGuide?: JuniorGuide;
 symbolRules?: SymbolRule[];
 visualSteps?: VisualStep[];
 mathEvolution?: MathEvolutionStep[];
+mediaGallery?: MediaItem[];
+methodComparison?: MethodComparison;
 strategyTrainer?: StrategyTrainerItem[];
 definition?: string;
 formulas: FormulaItem[];

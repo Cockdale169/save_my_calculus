@@ -1,4 +1,5 @@
 import { KnowledgeNode } from '../../types/curriculum';
+import { EULER_VS_NEWTON_EN, EULER_VS_NEWTON_TRAINER_EN } from '../comparisons/eulerVsNewton';
 
 export const c1OdeIntroEuler: KnowledgeNode = {
   id: 'C1-ODE-INTRO-EULER',
@@ -24,29 +25,38 @@ export const c1OdeIntroEuler: KnowledgeNode = {
     intuition: 'An ordinary algebraic equation solves for a "number" (like $x=3$), whereas a differential equation solves for an entire "function curve" (like $y(t) = 5e^{2t}$). When we cannot find a neat closed-form formula for the curve, Euler\'s method acts like walking with a compass (the slope rule): every $\\Delta t$ hours, you check the direction under your feet and take one step forward.',
     mathEvolution: [
       {
-        stage: 'From "Solving for an Unknown Number $x$" to "Solving for an Unknown Function $y(t)$"',
-        question: 'Natural sciences can often only measure how the rate of change depends on the current quantity (e.g., $y\'=2y$). How do we write that mathematically?',
-        breakthrough: 'Put the unknown function and its derivative into the same equation—called an ordinary differential equation (ODE)—and use an initial condition $y(0)=y_0$ to lock in a single unique curve!',
+        stage: 'Late 17th Century (Newton & Leibniz): From "Solving for a Number $x$" to "Differential Equations of Nature"',
+        question: 'Natural sciences can often only measure how the rate of change depends on the current quantity (e.g., gravity, cooling, or $y\'=2y$). How do we write that mathematically?',
+        breakthrough: 'After inventing calculus, Newton and Leibniz wrote the unknown function and its derivative into a single equation—an ordinary differential equation (ODE)—and used an initial condition $y(t_0)=y_0$ to lock in a unique solution curve!',
       },
       {
-        stage: 'From "Analytical Formulas" to "Step-by-Step Computer Simulation via Euler\'s Method"',
-        question: 'Most biological ODEs do not have nice closed-form formulas. What can we do?',
-        breakthrough: 'Euler chained tangent-line approximations together: $y_{n+1} = y_n + \\Delta t \\cdot f(t_n, y_n)$, allowing both hand calculations and computers to trace an approximate trajectory for any ODE!',
+        stage: "1768 (Leonhard Euler): The Polygonal Method in Institutionum Calculi Integralis",
+        question: 'Most nonlinear physical and biological ODEs have no elementary closed-form formula. How can we still find their trajectories?',
+        breakthrough: 'In 1768, Swiss mathematician Leonhard Euler introduced the "polygonal method" in Institutionum calculi integralis: instead of hunting for a closed-form formula, slice time into tiny steps $\\Delta t$ and march forward along local tangent lines—founding modern numerical ODE solving and computer simulation!',
         deepDive: {
-          title: "Visualizing Euler's Method and Three First-Order ODE Types",
+          title: "Two Equivalent Derivations of Euler's Method & Error Analysis",
           diagramType: 'euler-steps',
-          diagramCaption: 'At each time step $\\Delta t$, draw a short straight segment in the direction of the local slope, chaining them together to approximate the true solution curve $y(t)$.',
+          diagramCaption: 'At each time step $\\Delta t$, draw a short tangent segment in the direction of the local slope, chaining them together to approximate the true solution curve $y(t)$.',
           concepts: [
             {
-              term: '1. Pure-Time vs. Autonomous vs. Nonautonomous',
-              plainExplain: 'Look only at the right-hand side: only $t$ means Pure-time (integrate directly); only $y$ means Autonomous; both $t$ and $y$ means Nonautonomous.',
+              term: '1. Derivation A: From the Derivative Definition (Difference Quotient)',
+              plainExplain: 'Start from $y\'(t_n) = \\lim_{\\Delta t \\to 0} \\frac{y(t_n+\\Delta t) - y(t_n)}{\\Delta t}$. For small $\\Delta t$, drop the limit and substitute the ODE $y\'(t_n) = f(t_n, y_n)$ to get $\\frac{y_{n+1} - y_n}{\\Delta t} \\approx f(t_n, y_n)$. Multiply both sides by $\\Delta t$ and solve for $y_{n+1}$!',
+              formula: 'y_{n+1} = y_n + \\Delta t \\cdot f(t_n, y_n), \\qquad t_{n+1} = t_n + \\Delta t',
             },
             {
-              term: '2. Step Size $\\Delta t$ and Error',
-              plainExplain: 'A larger step size $\\Delta t$ makes the polygonal line overshoot or drift away from the curve; shrinking $\\Delta t$ (e.g., from $1$ down to $0.1$) keeps the approximation hugging the true solution.',
-              formula: 'y_{n+1} = y_n + \\Delta t \\cdot f(t_n, y_n)',
+              term: '2. Derivation B: From Linear Approximation / First-Order Taylor Expansion',
+              plainExplain: 'Expand the exact solution around $t_n$: $y(t_n + \\Delta t) = y(t_n) + y\'(t_n)\\Delta t + \\frac{1}{2}y\'\'(\\xi)(\\Delta t)^2$. Truncating the $O((\\Delta t)^2)$ remainder and substituting $y\'(t_n)=f(t_n, y_n)$ gives Euler\'s formula. This explains why local error is $O((\\Delta t)^2)$, global error is $O(\\Delta t)$ (first-order accurate), concave-up curves ($y\'\'>0$) are underestimated, and concave-down curves ($y\'\'<0$) are overestimated!',
+              formula: "y(t_n + \\Delta t) \\approx y(t_n) + y'(t_n)\\Delta t = y_n + \\Delta t \\cdot f(t_n, y_n)",
+            },
+            {
+              term: '3. Three First-Order ODE Types & Later Evolution',
+              plainExplain: 'Check the RHS: only $t$ is Pure-time (Euler\'s method becomes a Left Riemann Sum); only $y$ is Autonomous; both $t$ and $y$ is Nonautonomous. Later numerical analysts built on Euler\'s idea to create Improved Euler (Heun\'s method) and 4th-order Runge–Kutta (RK4).',
             },
           ],
+          miniExample: {
+            prompt: 'Given $y\' = y$ and $y(0) = 1$, step twice with $\\Delta t = 0.2$:',
+            walkthrough: 'Step 1: $y_1 = 1 + 0.2(1) = 1.2$; Step 2: $y_2 = 1.2 + 0.2(1.2) = 1.44$ (exact $e^{0.4} \\approx 1.4918$; since $e^t$ is concave up, the tangent polygon slightly underestimates).',
+          },
         },
       },
     ],
@@ -59,6 +69,8 @@ export const c1OdeIntroEuler: KnowledgeNode = {
         { symbol: '$y(0) = y_0$', plainMeaning: 'Initial condition (the starting height at the beginning)' },
       ],
     },
+    methodComparison: EULER_VS_NEWTON_EN,
+    strategyTrainer: EULER_VS_NEWTON_TRAINER_EN,
     definition: 'An equation containing an unknown function $y(t)$ and its derivative $\\frac{dy}{dt}$ is called an ordinary differential equation (ODE). Paired with an initial condition $y(t_0)=y_0$, it forms an initial value problem (IVP). Euler\'s method iterates with step size $\\Delta t$: $y_{n+1} = y_n + \\Delta t \\cdot f(t_n, y_n)$.',
     formulas: [
       {

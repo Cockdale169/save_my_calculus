@@ -5,6 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "start": "node scripts/serve-auto-close.mjs",
+    "install-app": "powershell -ExecutionPolicy Bypass -File scripts/install-shortcut.ps1",
     "build": "tsc && vite build",
     "preview": "vite preview",
     "test": "vitest run"

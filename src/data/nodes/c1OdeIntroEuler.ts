@@ -1,4 +1,5 @@
 import { KnowledgeNode } from '../../types/curriculum';
+import { EULER_VS_NEWTON_ZH, EULER_VS_NEWTON_TRAINER_ZH } from '../comparisons/eulerVsNewton';
 export const c1OdeIntroEuler: KnowledgeNode = {
 id: 'C1-ODE-INTRO-EULER',
 moduleId: 'M07',
@@ -23,29 +24,38 @@ problemSolved: '在自然界與生物學中，我們往往只能測量「現在�
 intuition: '普通方程式解出來的是一個「數字」（如 $x=3$）；微分方程式解出來的是一整條「函數曲線」（如 $y(t) = 5e^{2t}$）。如果算不出曲線公式，尤拉法就像拿著羅盤（斜率規則），每走 $\\Delta t$ 小時就看一次腳下方向往前跨一步。',
 mathEvolution: [
 {
-stage: '從「解未知數 $x$」到「解未知函數 $y(t)$」',
-question: '自然科學往往只能測出「變化率與現在數量的關係」（例如 $y\'=2y$），怎麼寫成數學式？',
-breakthrough: '將未知函數與它的導數寫進同一個方程式，稱為「微分方程式（ODE）」，並用初始條件 $y(0)=y_0$ 鎖定唯一的一條曲線！',
+stage: '17 世紀末（牛頓・萊布尼茲）：從「解未知數 $x$」邁向「用微分方程描述自然律」',
+question: '自然科學往往只能測出「變化率與現在數量的關係」（例如天體重力、冷卻定律或 $y\'=2y$），怎麼寫成數學式？',
+breakthrough: '牛頓與萊布尼茲創立微積分後，將未知函數與其導數寫進同一個方程式，稱為「微分方程式（ODE）」，並搭配初始條件 $y(t_0)=y_0$ 鎖定唯一解曲線！',
 },
 {
-stage: '從「解析公式」到「尤拉法一步步電腦模擬」',
-question: '大部分生物 ODE 根本解不出漂亮公式，怎麼辦？',
-breakthrough: '尤拉把切線逼近接力起來：$y_{n+1} = y_n + \\Delta t \\cdot f(t_n, y_n)$，讓手算或電腦都能一步步畫出任何 ODE 的近似軌跡！',
+stage: '1768 年（萊昂哈德・歐拉）：《積分學原理》提出折線步進法（歐拉法）',
+question: '現實世界的非線性物理與生物 ODE 大多寫不出初等函數的「解析公式解」，該怎麼求出曲線？',
+breakthrough: '瑞士數學家歐拉（Leonhard Euler）在 1768 年出版的《積分學原理》（Institutionum calculi integralis）提出「折線法」：放棄一步到位的解析公式，改把時間切成許多小步 $\\Delta t$，在每一小段沿著切線直線往前推進，奠定現代數值解 ODE 與電腦模擬的起點！',
 deepDive: {
-title: '圖解尤拉法與三種一階 ODE 分類',
+title: '歐拉法公式推導（兩種等價視角）與誤差來源',
 diagramType: 'euler-steps',
-diagramCaption: '每往前走一步時間 $\\Delta t$，就照著當前位置給的斜率方向拉出一小段直線，接起來逼近真實解曲線 $y(t)$。',
+diagramCaption: '每往前走一步時間 $\\Delta t$，就照著當前位置給的斜率方向拉出一小段切線，接起來形成折線逼近真實解曲線 $y(t)$。',
 concepts: [
 {
-term: '1. Pure-time（純時間）vs Autonomous（自治）vs Nonautonomous',
-plainExplain: '只看等號右邊：只含 $t$ 是 Pure-time（直接積分）；只含 $y$ 是 Autonomous；$t$ 與 $y$ 都有是 Nonautonomous。',
+term: '1. 推導視角 A：從「導數極限定義（差商近似）」推出',
+plainExplain: '由導數定義 $y\'(t_n) = \\lim_{\\Delta t \\to 0} \\frac{y(t_n+\\Delta t) - y(t_n)}{\\Delta t}$。當步長 $\\Delta t$ 足夠小時去掉極限，並代入微分方程式 $y\'(t_n) = f(t_n, y_n)$，得到 $\\frac{y_{n+1} - y_n}{\\Delta t} \\approx f(t_n, y_n)$，兩邊同乘 $\\Delta t$ 並移項即得歐拉法公式！',
+formula: "y_{n+1} = y_n + \\Delta t \\cdot f(t_n, y_n), \\qquad t_{n+1} = t_n + \\Delta t",
 },
 {
-term: '2. 步長 $\\Delta t$ 與誤差',
-plainExplain: '步長 $\\Delta t$ 越大，折線越容易「衝過頭」或偏離曲線；把 $\\Delta t$ 切小（例如從 $1$ 縮成 $0.1$），折線就會緊貼真實解。',
-formula: "y_{n+1} = y_n + \\Delta t \\cdot f(t_n, y_n)",
+term: '2. 推導視角 B：從「線性逼近／一階泰勒展開」推出',
+plainExplain: '在 $t_n$ 處把真實解 $y(t)$ 做泰勒展開：$y(t_n + \\Delta t) = y(t_n) + y\'(t_n)\\Delta t + \\frac{1}{2}y\'\'(\\xi)(\\Delta t)^2$。捨去高階餘項 $O((\\Delta t)^2)$ 並代入 $y\'(t_n) = f(t_n, y_n)$，即得相同公式。這也說明：單步誤差為 $O((\\Delta t)^2)$、累積總誤差為 $O(\\Delta t)$（一階精確）；且曲線凹向上（$y\'\'>0$）時切線在下方會低估、凹向下（$y\'\'<0$）時會高估！',
+formula: "y(t_n + \\Delta t) \\approx y(t_n) + y'(t_n)\\Delta t = y_n + \\Delta t \\cdot f(t_n, y_n)",
+},
+{
+term: '3. 一階 ODE 三大分類與後續演進',
+plainExplain: '看等號右邊：只含 $t$ 是 Pure-time（此時歐拉法等同「左端點黎曼和」）；只含 $y$ 是 Autonomous；$t$ 與 $y$ 都有是 Nonautonomous。為了讓誤差更小，後世在歐拉法基礎上發展出改進歐拉法（Heun 法）與四階龍格－庫塔法（RK4）。',
 },
 ],
+miniExample: {
+prompt: '已知 $y\' = y$、$y(0)=1$，取 $\\Delta t = 0.2$ 推導走兩步的結果：',
+walkthrough: '第 1 步：$y_1 = 1 + 0.2 \\cdot (1) = 1.2$；第 2 步：$y_2 = 1.2 + 0.2 \\cdot (1.2) = 1.44$（真實值 $e^{0.4} \\approx 1.4918$；因 $e^t$ 凹向上，切線折線略微低估）。',
+},
 },
 },
 ],
@@ -58,6 +68,8 @@ stepByStepDecode: [
 { symbol: '$y(0) = y_0$', plainMeaning: '初始條件（出發時的起點高度）' },
 ],
 },
+methodComparison: EULER_VS_NEWTON_ZH,
+strategyTrainer: EULER_VS_NEWTON_TRAINER_ZH,
 definition: '包含未知函數 $y(t)$ 及其導數 $\\frac{dy}{dt}$ 的方程式稱為微分方程式（ODE）。加上初始條件 $y(t_0)=y_0$ 稱為初值問題（IVP）。尤拉法以步長 $\\Delta t$ 進行迭代：$y_{n+1} = y_n + \\Delta t \\cdot f(t_n, y_n)$。',
 formulas: [
 {

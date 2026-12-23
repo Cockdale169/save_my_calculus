@@ -130,6 +130,73 @@ return (
 <text x={190} y={24} fontSize={10.5} textAnchor="middle" fill="#0d9488" fontWeight="bold">上下夾擠，或放大交點看斜率比 f&apos;(a)/g&apos;(a)</text>
 </svg>
 );
+case 'bayes-flow':
+return (
+<svg viewBox="0 0 380 155" width="100%" style={{ maxWidth: 420, display: 'block', margin: '0 auto' }} role="img" aria-label="貝氏更新循環：先驗乘概似得後驗示意圖">
+<rect x={14} y={32} width={96} height={58} rx={10} fill="rgba(14,165,233,0.16)" stroke="#0284c7" strokeWidth={1.6} />
+<text x={62} y={54} fontSize={10.5} textAnchor="middle" fill="#0369a1" fontWeight="bold">先驗 Prior</text>
+<text x={62} y={71} fontSize={10} textAnchor="middle" fill="#475569">P(H)</text>
+<text x={125} y={66} fontSize={15} textAnchor="middle" fill="#b45309" fontWeight="bold">×</text>
+<rect x={140} y={32} width={100} height={58} rx={10} fill="rgba(245,158,11,0.16)" stroke="#d97706" strokeWidth={1.6} />
+<text x={190} y={54} fontSize={10.5} textAnchor="middle" fill="#b45309" fontWeight="bold">概似 Likelihood</text>
+<text x={190} y={71} fontSize={10} textAnchor="middle" fill="#475569">P(E | H)</text>
+<text x={254} y={66} fontSize={14} textAnchor="middle" fill="#0f766e" fontWeight="bold">→</text>
+<rect x={268} y={32} width={98} height={58} rx={10} fill="rgba(16,185,129,0.18)" stroke="#059669" strokeWidth={1.8} />
+<text x={317} y={54} fontSize={10.5} textAnchor="middle" fill="#047857" fontWeight="bold">後驗 Posterior</text>
+<text x={317} y={71} fontSize={10} textAnchor="middle" fill="#047857">P(H | E)</text>
+<path d="M 317 94 C 317 132, 62 132, 62 94" fill="none" stroke="#6366f1" strokeWidth={1.8} strokeDasharray="4 3" />
+<polygon points="58,98 62,90 66,98" fill="#6366f1" />
+<text x={190} y={139} fontSize={10} textAnchor="middle" fill="#4f46e5" fontWeight="bold">序列更新：今天的後驗 ＝ 明天的新先驗！</text>
+</svg>
+);
+case 'venn-operations':
+return (
+<svg viewBox="0 0 380 160" width="100%" style={{ maxWidth: 420, display: 'block', margin: '0 auto' }} role="img" aria-label="文氏圖：聯集、交集、差集與補集示意圖">
+<rect x={14} y={10} width={352} height={140} rx={12} fill="rgba(100,116,139,0.08)" stroke="#64748b" strokeWidth={1.4} />
+<text x={26} y={28} fontSize={10.5} fill="#475569" fontWeight="bold">宇集 U（所有可能對象）</text>
+<circle cx={148} cy={84} r={48} fill="rgba(14,165,233,0.22)" stroke="#0284c7" strokeWidth={2} />
+<circle cx={226} cy={84} r={48} fill="rgba(245,158,11,0.22)" stroke="#d97706" strokeWidth={2} />
+<text x={122} y={80} fontSize={11} textAnchor="middle" fill="#0369a1" fontWeight="bold">A \ B</text>
+<text x={122} y={95} fontSize={9} textAnchor="middle" fill="#0369a1">只在 A</text>
+<text x={187} y={80} fontSize={11} textAnchor="middle" fill="#7c2d12" fontWeight="bold">A ∩ B</text>
+<text x={187} y={95} fontSize={9} textAnchor="middle" fill="#7c2d12">共同交集</text>
+<text x={252} y={80} fontSize={11} textAnchor="middle" fill="#b45309" fontWeight="bold">B \ A</text>
+<text x={252} y={95} fontSize={9} textAnchor="middle" fill="#b45309">只在 B</text>
+<text x={326} y={136} fontSize={10} textAnchor="middle" fill="#475569" fontWeight="bold">(A ∪ B)ᶜ = Aᶜ ∩ Bᶜ</text>
+<text x={190} y={142} fontSize={9.5} textAnchor="middle" fill="#0f766e" fontWeight="bold">全部塗色區 ＝ 聯集 A ∪ B</text>
+</svg>
+);
+case 'washer-shell-3d':
+return (
+<svg viewBox="0 0 380 165" width="100%" style={{ maxWidth: 420, display: 'block', margin: '0 auto' }} role="img" aria-label="3D 墊片法（外圓減內圓）與柱殼法（剪開攤平成薄板）示意圖">
+{/* Left: 3D Washer */}
+<rect x={8} y={8} width={174} height={148} rx={10} fill="rgba(14,165,233,0.07)" stroke="#0284c7" strokeWidth={1.3} />
+<text x={95} y={26} fontSize={10.5} textAnchor="middle" fill="#0369a1" fontWeight="bold">墊片法：切片 ⊥ 旋轉軸</text>
+<ellipse cx={102} cy={84} rx={26} ry={44} fill="rgba(13,148,136,0.22)" stroke="#0f766e" strokeWidth={1.8} />
+<ellipse cx={88} cy={84} rx={26} ry={44} fill="rgba(13,148,136,0.34)" stroke="#0f766e" strokeWidth={1.8} />
+<ellipse cx={88} cy={84} rx={11} ry={19} fill="#ffffff" stroke="#dc2626" strokeWidth={1.8} strokeDasharray="3 2" />
+<line x1={88} y1={84} x2={88} y2={40} stroke="#0f766e" strokeWidth={1.8} />
+<line x1={88} y1={84} x2={98} y2={76} stroke="#dc2626" strokeWidth={1.8} />
+<text x={78} y={56} fontSize={9.5} fill="#0f766e" fontWeight="bold">R</text>
+<text x={102} y={77} fontSize={9.5} fill="#dc2626" fontWeight="bold">r</text>
+<text x={95} y={145} fontSize={9.8} textAnchor="middle" fill="#0f5c8a" fontWeight="bold">dV = π(R² − r²) dx</text>
+{/* Right: 3D Shell -> Unrolled */}
+<rect x={196} y={8} width={176} height={148} rx={10} fill="rgba(245,158,11,0.07)" stroke="#d97706" strokeWidth={1.3} />
+<text x={284} y={26} fontSize={10.5} textAnchor="middle" fill="#b45309" fontWeight="bold">柱殼法：細條 ∥ 旋轉軸</text>
+{/* Cylinder */}
+<ellipse cx={238} cy={56} rx={24} ry={9} fill="rgba(245,158,11,0.28)" stroke="#b45309" strokeWidth={1.6} />
+<line x1={214} y1={56} x2={214} y2={106} stroke="#b45309" strokeWidth={1.6} />
+<line x1={262} y1={56} x2={262} y2={106} stroke="#dc2626" strokeWidth={2} strokeDasharray="3 2" />
+<path d="M 214 106 A 24 9 0 0 0 262 106" fill="none" stroke="#b45309" strokeWidth={1.6} />
+<text x={274} y={84} fontSize={12} textAnchor="middle" fill="#dc2626" fontWeight="bold">→</text>
+{/* Unrolled slab */}
+<polygon points="288,64 356,64 364,56 296,56" fill="rgba(245,158,11,0.22)" stroke="#b45309" strokeWidth={1.3} />
+<rect x={288} y={64} width={68} height={38} fill="rgba(245,158,11,0.34)" stroke="#b45309" strokeWidth={1.5} />
+<text x={322} y={86} fontSize={9.5} textAnchor="middle" fill="#7c2d12" fontWeight="bold">2πr · h</text>
+<text x={322} y={114} fontSize={9} textAnchor="middle" fill="#b45309">剪開攤平長板！</text>
+<text x={284} y={145} fontSize={9.8} textAnchor="middle" fill="#b45309" fontWeight="bold">dV = 2πr · h · dx</text>
+</svg>
+);
 case 'extrema-mvt':
 default:
 return (

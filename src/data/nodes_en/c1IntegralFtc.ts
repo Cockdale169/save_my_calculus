@@ -1,4 +1,5 @@
 import { KnowledgeNode } from '../../types/curriculum';
+import { RIEMANN_MODERN_EN } from '../comparisons/riemannModern';
 
 export const c1IntegralFtc: KnowledgeNode = {
   id: 'C1-INTEGRAL-FTC',
@@ -18,10 +19,9 @@ export const c1IntegralFtc: KnowledgeNode = {
     'Connect definite integrals to pharmaceutical "Area Under the Concentration-Time Curve (AUC)" and the average value of a function',
   ],
   contentStatus: 'verified',
-  needsLectureCheck: ['Verify against lecture notes whether Week 15 "Volume" covers both disk and shell methods for solids of revolution'],
   sections: {
     oneLineSummary: 'A definite integral slices the region under a curve into infinitely many thin strips and sums them up; the Fundamental Theorem of Calculus tells us that once you find an antiderivative $F(x)$, the total area is simply $F(b) - F(a)$.',
-    problemSolved: 'In reality, rates change continuously (e.g., drug concentration starts high after injection and gradually decays), so total exposure (AUC) or total displacement cannot be found by "length $\\times$ width"—we need integration to accumulate every instant\'s contribution.',
+    problemSolved: 'In reality, rates change continuously (e.g., drug concentration decays after injection, or a phone accelerometer measures changing acceleration every 10 ms), so total exposure (AUC), displacement, electrical charge, or probability area cannot be found by "length $\\times$ width." Even when no analytical formula or elementary antiderivative exists (such as the Gaussian $e^{-x^2}$), modern computers rely on upgraded Riemann sums for numerical integration!',
     intuition: 'If you know a faucet\'s flow rate $f(t)$ per minute, slicing time finely and adding up the water from each tiny interval gives a Riemann sum; the Fundamental Theorem of Calculus says the total water accumulated equals "ending water level $F(b)$ minus starting water level $F(a)$."',
     juniorGuide: {
       analogyTitle: 'With Elementary Rectangle Area, Slicing Thinly Lets You Measure Any Curved Shape!',
@@ -80,12 +80,20 @@ export const c1IntegralFtc: KnowledgeNode = {
           { label: 'Take the definite integral of $C(t)$ from $0$ to $4$', isCorrect: true, feedback: 'Exactly! The area under the curve (AUC) is the definite integral $\\int_0^4 C(t)\\,dt$.' },
         ],
       },
+      {
+        scenario: 'A clinical trial only measures discrete blood drug levels at $t = 0, 1, 2, 4, 8$ hours (no formula), or you need $\\int_0^1 e^{-x^2}\\,dx$.',
+        question: 'How is this computed in modern practice?',
+        choices: [
+          { label: 'Find an elementary antiderivative and use FTC $F(b)-F(a)$ by hand', isCorrect: false, feedback: 'Discrete lab data has no closed-form formula, and $e^{-x^2}$ is proven to have no elementary antiderivative—hand FTC gets stuck!' },
+          { label: 'Use computer numerical integration (Trapezoidal / Simpson / Gaussian quadrature)', isCorrect: true, feedback: 'Spot on! Clinical pharmacokinetics uses the Trapezoidal Rule for discrete AUC, and scientific tools like SciPy use Gaussian/adaptive quadrature for $e^{-x^2}$—all direct evolutions of Riemann sums!' },
+        ],
+      },
     ],
     mathEvolution: [
       {
-        stage: 'Generation 1: Archimedes\' Method of Exhaustion (Approximating with Strips)',
-        question: 'The region under a curve isn\'t flat on top—how do we measure its area?',
-        breakthrough: 'Slice the base into $n$ rectangles: draw one set completely inside the curve (lower Riemann sum $L_n$) and another set enclosing the curve from outside (upper Riemann sum $U_n$). The true area is trapped between them: $L_n \\le \\text{Area} \\le U_n$.',
+        stage: 'Generation 1 (~250 BC): Archimedes\' Method of Exhaustion',
+        question: 'The region under a curve isn\'t flat on top—how do we measure the area of a circle or parabolic segment?',
+        breakthrough: 'Archimedes invented the method of exhaustion, trapping areas between inscribed (underestimating) and circumscribed (overestimating) polygons—translated to rectangles, this gives $L_n \\le \\text{Area} \\le U_n$.',
         deepDive: {
           title: 'Visualizing Exhaustion: Partition $P$, Upper Sum $U_f(P)$, and Lower Sum $L_f(P)$',
           diagramType: 'archimedes-exhaustion',
@@ -113,9 +121,9 @@ export const c1IntegralFtc: KnowledgeNode = {
         },
       },
       {
-        stage: 'Generation 2: Rigorous Definition of the Riemann Integral',
-        question: 'When can we say the "area truly exists"?',
-        breakthrough: 'As the slices grow infinitely fine ($n \\to \\infty$ or maximum width $\\|P\\| \\to 0$), if $U_n$ presses down and $L_n$ pushes up until they collide at the exact same limiting number ($U_n - L_n \\to 0$), that shared limit is the Riemann integral $\\int_a^b f(x)\\,dx$!',
+        stage: 'Generation 2 (1823 Cauchy → 1854 Riemann → 1875 Darboux): Rigorous Birth of the Riemann Integral',
+        question: 'Newton and Leibniz already computed areas with antiderivatives, but for jump discontinuities or Fourier series, when does an integral rigorously exist?',
+        breakthrough: 'Cauchy (1823) first formalized integrals for continuous functions; in 1854, Bernhard Riemann introduced the Riemann integral in his habilitation thesis on Fourier series, allowing many discontinuities (later reformulated equivalently by Darboux in 1875 via $U_n - L_n \\to 0$), laying the rigorous foundation of modern calculus!',
         deepDive: {
           title: 'All Core Ideas of the Riemann Integral at a Glance',
           diagramType: 'riemann-integral',
@@ -132,7 +140,7 @@ export const c1IntegralFtc: KnowledgeNode = {
             },
             {
               term: '3. Riemann Integrability and Integral Notation',
-              plainExplain: 'When $\\|P\\| \\to 0$, regardless of how $c_i$ is chosen, the Riemann sums converge to one common value (equivalent to $U_f(P) - L_f(P) \\to 0$): $\\int$ is an elongated S (Sum) and $dx$ is the ultra-narrow width $\\Delta x$.',
+              plainExplain: 'When $\\|P\\| \\to 0$, regardless of how $c_i$ is chosen, the Riemann sums converge to one common value (equivalent to Darboux\'s $U_f(P) - L_f(P) \\to 0$): $\\int$ is an elongated S (Sum) and $dx$ is the ultra-narrow width $\\Delta x$.',
               formula: '\\int_a^b f(x)\\,dx = \\lim_{\\|P\\| \\to 0} \\sum_{i=1}^n f(c_i)\\Delta x_i',
             },
             {
@@ -147,8 +155,8 @@ export const c1IntegralFtc: KnowledgeNode = {
         },
       },
       {
-        stage: 'Generation 3: The Super Shortcut of the Fundamental Theorem of Calculus (FTC)',
-        question: 'Computing the limit of infinitely many strips every time is way too slow—what is the shortcut?',
+        stage: 'Generation 3 (Late 17th Century, Newton & Leibniz): The FTC Analytical Shortcut',
+        question: 'Computing the limit of infinitely many strips every time is way too slow—how do we calculate by hand when a formula exists?',
         breakthrough: 'Newton and Leibniz discovered that differentiation and integration are inverse operations! Instead of computing limits of Riemann sums, just find an antiderivative $F(x)$ and evaluate $F(b) - F(a)$!',
         deepDive: {
           title: 'Visualizing FTC: Why the "Derivative of Area" Equals the "Height of the Curve"',
@@ -162,7 +170,7 @@ export const c1IntegralFtc: KnowledgeNode = {
             },
             {
               term: '2. FTC Part 2 (Newton–Leibniz Formula)',
-              plainExplain: 'Since the area function $A(x)$ is an antiderivative $F(x)$ of $f(x)$ (up to a constant), the total area from $a$ to $b$ is simply $F(b) - F(a)$! No more infinite strip limits needed.',
+              plainExplain: 'Since the area function $A(x)$ is an antiderivative $F(x)$ of $f(x)$ (up to a constant), the total area from $a$ to $b$ is simply $F(b) - F(a)$! No more infinite strip limits needed when an antiderivative exists.',
               formula: '\\int_a^b f(x)\\,dx = F(b) - F(a)',
             },
           ],
@@ -172,7 +180,37 @@ export const c1IntegralFtc: KnowledgeNode = {
           },
         },
       },
+      {
+        stage: 'Generation 4 (20th Century–Present): Computer Numerical Quadrature & Other Integral Families',
+        question: 'Is the Riemann integral only for hand exams, or do computers still use it? Are there other types of integrals beyond Riemann?',
+        breakthrough: 'Quite the opposite! Most real-world problems have no elementary antiderivative or only discrete data, so modern computers (Python/MATLAB, clinical AUC, sensor navigation) run upgraded Riemann sums (Trapezoidal/Simpson/Gaussian quadrature) every day—while advanced probability, physics, and finance created Lebesgue, Riemann–Stieltjes, Itô, and Monte Carlo integrals!',
+        deepDive: {
+          title: 'Modern Uses, Computer Quadrature & Five Other Integral Families',
+          diagramType: 'riemann-integral',
+          diagramCaption: 'Riemann\'s slice-and-sum philosophy powers modern numerical computing, while advanced fields generalize integration in new directions.',
+          concepts: [
+            {
+              term: '1. Modern Computers Love the "Riemann Sum Spirit" (Upgraded!)',
+              plainExplain: 'Computers avoid crude flat rectangles ($O(h)$ error) and upgrade $\\sum f(c_i)\\Delta x_i$ to Trapezoidal ($O(h^2)$), Simpson\'s parabolic rule ($O(h^4)$), and Gaussian / Adaptive Quadrature (like `scipy.integrate.quad`), reaching 15-digit accuracy with just dozens of points!',
+              formula: '\\int_a^b f(x)\\,dx \\approx \\sum_{i=1}^n w_i f(x_i) \\quad (\\text{Trapezoid / Simpson / Gauss})',
+            },
+            {
+              term: '2. Four Everyday Modern Applications',
+              plainExplain: '① Clinical pharmacology: Trapezoidal Rule on discrete blood-draw levels for AUC; ② Phone & autonomous-car IMUs: numerically integrating 100 Hz acceleration into velocity and position; ③ Battery & FEA engineering: integrating current into charge (Ah) and wing lift; ④ 3D ray tracing & AI: lighting rendering equations and probabilistic expectations.',
+            },
+            {
+              term: '3. Other Forms of Integration Beyond Riemann',
+              plainExplain: '• Darboux Integral: upper/lower sums, equivalent to Riemann. • Riemann–Stieltjes $\\int f\\,dg$: unifies discrete sums $\\sum$ and continuous integrals $\\int$. • Lebesgue Integral (1902): slices the vertical $y$-axis instead of $x$ (like sorting coins by denomination before multiplying by count), handling wildly discontinuous functions—the standard in modern probability and quantum mechanics! • Itô Integral: stochastic noise in finance/Brownian motion. • Monte Carlo Integration: random sampling for high-dimensional integrals (e.g., 100D AI inference).',
+            },
+          ],
+          miniExample: {
+            prompt: 'Why is Lebesgue\'s vertical slicing stronger than Riemann\'s horizontal slicing?',
+            walkthrough: 'Take the Dirichlet function ($1$ on rationals, $0$ on irrationals): every horizontal slice contains both $0$ and $1$, so $U_n=1, L_n=0$ and it is NOT Riemann integrable! Lebesgue groups by height: measure of height-$1$ points is $0$, measure of height-$0$ points is $1$, cleanly giving $1\\cdot 0 + 0\\cdot 1 = 0$!',
+          },
+        },
+      },
     ],
+    methodComparison: RIEMANN_MODERN_EN,
     definition: 'Partition $[a, b]$ into $n$ subintervals; the sum of rectangles using each subinterval\'s minimum is the **lower Riemann sum $L_n$**, and using each maximum is the **upper Riemann sum $U_n$**. If $\\lim_{n\\to\\infty} L_n = \\lim_{n\\to\\infty} U_n$, then $f$ is **Riemann integrable** on $[a, b]$, and that limit is the definite integral $\\int_a^b f(x)\\,dx$. When $f$ is continuous and $F\'(x)=f(x)$, the Fundamental Theorem of Calculus gives $\\int_a^b f(x)\\,dx = F(b) - F(a)$.',
     formulas: [
       {
@@ -190,11 +228,18 @@ export const c1IntegralFtc: KnowledgeNode = {
         commonMisuse: 'Forgetting to subtract the lower-limit term $f(g(x))\\cdot g\'(x)$ when both limits depend on $x$, or making sign errors when swapping limits.',
       },
       {
-        name: 'Average Value of a Function & Pharmacokinetic AUC',
-        latex: 'f_{\\text{avg}} = \\frac{1}{b - a} \\int_a^b f(x)\\,dx',
-        variables: ['$b - a$: interval length'],
+        name: 'Average Value (MVT for Integrals) & Pharmacokinetic AUC',
+        latex: 'f_{\\text{avg}} = \\frac{1}{b - a} \\int_a^b f(x)\\,dx = f(c) \\quad (\\exists c \\in (a, b))',
+        variables: ['$b - a$: interval length', '$f(c)$: MVT guarantees a point $c$ whose height equals the average value'],
         conditions: '$b > a$ and $f$ is continuous on $[a, b]$.',
         commonMisuse: 'Forgetting to divide by the interval length $(b-a)$ when computing the average value.',
+      },
+      {
+        name: 'Area Between Two Curves (Top−Bottom in dx OR Right−Left in dy, Lecture 13!)',
+        latex: '\\text{Area} = \\int_a^b [f_{\\text{top}}(x) - g_{\\text{bot}}(x)]\\,dx \\qquad \\text{or} \\qquad \\text{Area} = \\int_c^d [f_{\\text{right}}(y) - g_{\\text{left}}(y)]\\,dy',
+        variables: ['$f_{\\text{top}}, g_{\\text{bot}}$: top and bottom curves in $dx$', '$f_{\\text{right}}, g_{\\text{left}}$: right and left curves in $dy$'],
+        conditions: 'Split at intersections and take $|f-g|$ for total geometric area.',
+        commonMisuse: 'Forcing a two-piece $dx$ integral with square roots when a single $dy$ integral solves it cleanly!',
       },
     ],
     geometricMeaning: 'When $f(x) \\ge 0$, the definite integral equals the area bounded by the curve and the $x$-axis; where $f(x) < 0$, that portion counts as negative area (giving net signed area).',
@@ -267,6 +312,34 @@ export const c1IntegralFtc: KnowledgeNode = {
         ],
         answer: '$2\\sqrt{2} - 7$',
         verificationNote: 'Sanity check: $2(1.414) - 7 \\approx -4.172$ (on this interval $5\\sec^2 x$ is much larger than $2\\sec x\\tan x$, so the integrand is negative and a negative integral makes sense).',
+      },
+      {
+        id: 'ex-ftc-5',
+        category: 'course_style',
+        title: 'Lecture 13 Spotlight: Total Geometric Area ∫|x² - x| dx vs. Signed Area',
+        problem: 'Find the total geometric area between $y = x^2 - x$ and the $x$-axis on $[0, 2]$ (Lecture 13 example).',
+        given: '$f(x) = x(x - 1)$ on $[0, 2]$',
+        find: '$\\int_0^2 |x^2 - x|\\,dx$',
+        steps: [
+          { expression: 'x^2 - x \\le 0 \\text{ on } [0, 1];\\qquad x^2 - x \\ge 0 \\text{ on } [1, 2]', reason: 'Flip the sign on $[0, 1]$ where the curve dips below the $x$-axis.' },
+          { expression: '\\int_0^1 (x - x^2)\\,dx + \\int_1^2 (x^2 - x)\\,dx = \\frac{1}{6} + \\frac{5}{6} = 1', reason: 'Sum both positive areas (whereas signed area without absolute value would be $\\frac{2}{3}$!).' },
+        ],
+        answer: '$1$',
+        verificationNote: 'Always distinguish signed integral from total geometric area!',
+      },
+      {
+        id: 'ex-ftc-6',
+        category: 'course_style',
+        title: 'Lecture 13 Spotlight: Integrating in dy for Area Between y² = 2x + 6 and y = x - 1',
+        problem: 'Find the area enclosed by $y^2 = 2x + 6$ and $y = x - 1$ (Lecture 13 example).',
+        given: 'Left boundary $x = \\frac{1}{2}y^2 - 3$, right boundary $x = y + 1$',
+        find: 'Enclosed area',
+        steps: [
+          { expression: '\\frac{1}{2}y^2 - 3 = y + 1 \\implies (y - 4)(y + 2) = 0 \\implies y \\in [-2, 4]', reason: 'Switching to $dy$ avoids splitting into two radical integrals!' },
+          { expression: '\\text{Area} = \\int_{-2}^4 \\left[(y + 1) - \\left(\\frac{1}{2}y^2 - 3\\right)\\right]dy = \\left[-\\frac{1}{6}y^3 + \\frac{1}{2}y^2 + 4y\\right]_{-2}^4 = 18', reason: 'Integrate Right minus Left from $y=-2$ to $y=4$ in one shot!' },
+        ],
+        answer: '$18$',
+        verificationNote: 'Whenever a parabola opens sideways ($x = g(y)$), integrating in $dy$ cuts the algebra in half!',
       },
     ],
     commonErrors: [

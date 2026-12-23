@@ -9,6 +9,9 @@ import { SymbolRulesCard } from '../components/SymbolRulesCard';
 import { VisualStepFlow } from '../components/VisualStepFlow';
 import { StrategyTrainerCard } from '../components/StrategyTrainerCard';
 import { MathEvolutionCard } from '../components/MathEvolutionCard';
+import { MediaGalleryCard } from '../components/MediaGalleryCard';
+import { getMediaGallery } from '../data/mediaGalleries';
+import { MethodComparisonCard } from '../components/MethodComparisonCard';
 import { DecisionFlowchart } from '../components/DecisionFlowchart';
 import { VisualLabHost } from '../visualizations/VisualLabHost';
 import { UserProgressState } from '../store/progressStore';
@@ -70,14 +73,24 @@ return (
 <div className="card module-hero">
 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '0.75rem' }}>
 <div>
-<div style={{ display: 'flex', gap: '0.35rem', flexWrap: 'wrap', marginBottom: '0.4rem' }}>
-{node.courseTags.map((t) => (
-<span key={t} className={`badge badge-${t.toLowerCase()}`}>{t}</span>
-))}
-<span className={`badge badge-${node.priority.toLowerCase()}`}>{node.priority}</span>
-<span className="badge badge-verified">verified</span>
-{node.weeks.C1 && <span className="badge badge-ext">C1 W{node.weeks.C1.join(', W')}</span>}
-{node.weeks.C2 && <span className="badge badge-ext">C2 W{node.weeks.C2.join(', W')}</span>}
+<div style={{ display: 'flex', gap: '0.45rem', alignItems: 'center', flexWrap: 'wrap', marginBottom: '0.4rem' }}>
+{(() => {
+const primaryTag = node.courseTags.includes('HS')
+? { cls: 'badge-hs', label: lang === 'en' ? 'HS Bridge' : '高中先備' }
+: node.courseTags.includes('C1')
+? { cls: 'badge-c1', label: lang === 'en' ? 'Calculus I' : '微積分（一）' }
+: node.courseTags.includes('C2')
+? { cls: 'badge-c2', label: lang === 'en' ? 'Calculus II' : '微積分（二）' }
+: { cls: 'badge-app', label: lang === 'en' ? 'Biomed' : '生醫應用' };
+return <span className={`badge ${primaryTag.cls}`}>{primaryTag.label}</span>;
+})()}
+{(node.weeks.C1 || node.weeks.C2) && (
+<span style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>
+{node.weeks.C1 && (lang === 'en' ? `Week ${node.weeks.C1.join(', ')}` : `第 ${node.weeks.C1.join('、')} 週`)}
+{node.weeks.C1 && node.weeks.C2 ? ' · ' : ''}
+{node.weeks.C2 && (lang === 'en' ? `C2 Week ${node.weeks.C2.join(', ')}` : `微二第 ${node.weeks.C2.join('、')} 週`)}
+</span>
+)}
 </div>
 <h1 style={{ margin: '0.15rem 0' }}>{lang === 'en' ? node.englishTitle : node.title}</h1>
 <div style={{ color: 'var(--text-muted)', fontSize: '0.92rem' }}>{lang === 'en' ? node.title : node.englishTitle}</div>
@@ -122,6 +135,7 @@ return (
 { id: 'sec-symbols', label: t('secSymbols') },
 { id: 'sec-concept', label: t('secConcept') },
 { id: 'sec-formulas', label: t('secFormulas') },
+...(node.sections.methodComparison ? [{ id: 'sec-comparison', label: t('secComparison') }] : []),
 { id: 'sec-steps', label: t('secSteps') },
 { id: 'sec-examples', label: `${t('secExamples')} (${node.sections.workedExamples.length})` },
 { id: 'sec-errors', label: t('secErrors') },
@@ -145,6 +159,10 @@ onClick={() => document.getElementById(sec.id)?.scrollIntoView({ behavior: 'smoo
 {node.sections.mathEvolution && node.sections.mathEvolution.length > 0 && (
 <MathEvolutionCard steps={node.sections.mathEvolution} />
 )}
+{(() => {
+const mediaItems = node.sections.mediaGallery ?? getMediaGallery(node.id, lang);
+return mediaItems.length > 0 ? <MediaGalleryCard items={mediaItems} /> : null;
+})()}
 <div id="sec-concept" className="card">
 <h2 style={{ marginTop: 0 }}>{t('hConcept')}</h2>
 <p><MathText text={node.sections.problemSolved} /></p>
@@ -179,6 +197,9 @@ onClick={() => document.getElementById(sec.id)?.scrollIntoView({ behavior: 'smoo
 </div>
 ))}
 </div>
+{node.sections.methodComparison && (
+<MethodComparisonCard comparison={node.sections.methodComparison} />
+)}
 <div id="sec-steps">
 {node.sections.visualSteps && node.sections.visualSteps.length > 0 && (
 <VisualStepFlow steps={node.sections.visualSteps} />
@@ -313,6 +334,9 @@ node.sections.quickReview.decisionTreeKey ??
 : 'diff')
 }
 />
+{node.sections.methodComparison && (
+<MethodComparisonCard comparison={node.sections.methodComparison} />
+)}
 </div>
 )}
 {mode === 'lab' && <VisualLabHost meta={node.sections.visualization} />}
@@ -400,13 +424,9 @@ onRecord(nodeId, q.id, ok);
 };
 return (
 <div className="card">
-<div style={{ display: 'flex', gap: '0.4rem', flexWrap: 'wrap', marginBottom: '0.4rem' }}>
+<div style={{ display: 'flex', gap: '0.45rem', alignItems: 'center', flexWrap: 'wrap', marginBottom: '0.45rem' }}>
 <span className="badge badge-c1">題 {index}</span>
-<span className="badge badge-ext">{q.questionType}</span>
-<span className="badge badge-p1">難度 {q.difficulty}</span>
-<span className="badge badge-ext">
-來源：{q.sourceType === 'lecture_adapted' ? '課堂講義改編' : '自編練習'}
-</span>
+<span style={{ fontSize: '0.82rem', color: 'var(--text-muted)' }}>{q.questionType}</span>
 </div>
 <p style={{ fontWeight: 600 }}><MathText text={q.prompt} /></p>
 <p style={{ fontSize: '0.86rem', color: 'var(--text-muted)' }}>

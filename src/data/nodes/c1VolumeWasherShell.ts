@@ -1,0 +1,396 @@
+import { KnowledgeNode } from '../../types/curriculum';
+import {
+  WASHER_VS_SHELL_ZH,
+  WASHER_VS_SHELL_TRAINER_ZH,
+} from '../comparisons/washerVsShell';
+
+export const c1VolumeWasherShell: KnowledgeNode = {
+  id: 'C1-VOLUME-WASHER-SHELL',
+  moduleId: 'M06',
+  title: '旋轉體體積：墊片法（Washer）與柱殼法（Shell）',
+  englishTitle: 'Volumes of Revolution: Washer Method & Cylindrical Shell Method',
+  courseTags: ['C1', 'APP'],
+  weeks: { C1: [15] },
+  priority: 'P0',
+  difficulty: 'L3',
+  prerequisites: ['C1-INTEGRAL-FTC', 'C1-INTEGRAL-TECHNIQUES'],
+  related: ['C1-INTEGRAL-FTC', 'C2-MULTIVAR-PARTIAL-DOUBLE'],
+  nextNodes: ['C2-IMPROPER-INTEGRAL'],
+  learningObjectives: [
+    '透過四步驟 3D 漸進流程，直觀看見「切片垂直旋轉軸＝墊片（甜甜圈）」與「細條平行旋轉軸＝柱殼（剪開攤平長板）」',
+    '熟練墊片法公式 V = π ∫ (R² - r²) dx（含平移旋轉軸如 y = -1 的半徑修正），避免 (R-r)² 地雷',
+    '熟練柱殼法公式 V = 2π ∫ r·h dx，並能在反解 x(y) 困難時果斷改用柱殼法秒殺',
+  ],
+  contentStatus: 'verified',
+  sections: {
+    oneLineSummary:
+      '把 2D 區域繞軸轉出 3D 立體體積：切片**垂直**旋轉軸得**墊片法** $\\int \\pi(R^2-r^2)\\,dx$；細條**平行**旋轉軸得**柱殼法**（剪開攤平！）$\\int 2\\pi r \\cdot h\\,dx$。',
+    problemSolved:
+      '現實中花瓶、血管支架、離心管、噴嘴等旋轉體都不是單純圓柱或圓錐，而且常帶中空內洞。透過微積分的墊片法與柱殼法，我們只需把 3D 體積拆成無窮多片甜甜圈或洋蔥皮，就能精準算出任何旋轉體體積！',
+    intuition:
+      '切同一個洋蔥有兩種完全不同的切法：① **橫切（墊片法）**：刀面垂直中心軸，切出一片片中間挖空的「甜甜圈／墊片」，每片體積 $= (\\text{大圓面積} - \\text{小洞面積}) \\times \\text{厚度}$；② **剝皮（柱殼法）**：沿著中心軸一層層剝出薄壁「圓筒」，把圓筒**剪開攤平**就是一塊長 $= 2\\pi r$、高 $= h$、厚 $= dx$ 的長方體薄板！',
+    juniorGuide: {
+      analogyTitle: '「切甜甜圈片（墊片法）」vs.「剪開洋蔥皮攤平（柱殼法）」！',
+      analogyStory:
+        '覺得旋轉體體積很難想像嗎？忘掉背公式，想像你在廚房切菜：① **墊片法**＝像切中空蓮藕，每一片都是大圓扣掉小洞 $\\pi R^2 - \\pi r^2$，乘上厚度 $dx$；② **柱殼法**＝像把捲筒衛生紙撕開一層攤平在桌上，長度是圓周長 $2\\pi r$、寬度是高度 $h$、厚度是 $dx$，長方體體積直接「長 $\\times$ 寬 $\\times$ 厚」$= 2\\pi r h\\,dx$！',
+      visualType: 'area',
+      stepByStepDecode: [
+        { symbol: '$\\pi(R^2 - r^2)\\,dx$', plainMeaning: '墊片法：外圓面積 $\\pi R^2$ 減去內洞面積 $\\pi r^2$，再乘上極薄厚度 $dx$' },
+        { symbol: '$2\\pi r \\cdot h \\cdot dx$', plainMeaning: '柱殼法：把空心圓筒剪開攤平成長方體薄板（長 $2\\pi r$ $\\times$ 高 $h$ $\\times$ 厚 $dx$）' },
+      ],
+    },
+    symbolRules: [
+      {
+        symbol: '$R(x)$（外半徑）與 $r(x)$（內半徑）',
+        readAs: '從旋轉軸到較遠邊界的距離 $R$，與到較近邊界的距離 $r$',
+        grammarRule: '兩者永遠是**到旋轉軸的距離**！若繞 $x$ 軸（$y=0$）旋轉，$R = y_{\\text{上}}$；若繞偏心軸 $y = c$ 旋轉，則距離是 $|y - c|$！',
+        metaphor: '就像畫同心圓：大圓半徑減小圓半徑要先各自平方算面積 $\\pi R^2 - \\pi r^2$，絕不是 $\\pi(R-r)^2$！',
+        avoidConfusion: '若曲線緊貼旋轉軸沒有空洞（$r=0$），墊片法自動退化成圓盤法 $\\pi R^2\\,dx$。',
+      },
+      {
+        symbol: '$2\\pi r \\cdot h \\cdot dx$（柱殼三要素）',
+        readAs: '圓周長 $2\\pi r$ 乘以柱殼高度 $h$ 再乘以殼壁厚度 $dx$',
+        grammarRule: '柱殼法的細條**平行**於旋轉軸：繞 $y$ 軸（$x=0$）旋轉時，半徑 $r = x$，高度 $h = y_{\\text{上}} - y_{\\text{下}}$，厚度 $dx$。',
+        metaphor: '把圓筒飲料罐沿側邊垂直剪開攤平：長 $= 2\\pi r$、高 $= h$、厚 $= dx$。',
+        avoidConfusion: '繞偏心軸 $x = c$（例如 $x = -1$ 或 $x = 3$）時，半徑不是 $x$，而是細條到軸的水平距離 $|x - c|$！',
+      },
+    ],
+    visualSteps: [
+      {
+        stepTitle: '步驟 1：畫出 2D 封閉區域，標出「旋轉軸」與交點範圍 $[a, b]$',
+        metaphor: '先在平面看懂是哪塊圖形要旋轉，並聯立兩條曲線解出左右（或上下）端點！',
+        appliedExample: '$y=\\sqrt{x}$ 與 $y=x^2$ 交於 $x=0$ 與 $x=1$，繞 $x$ 軸旋轉。',
+        diagramType: 'observe',
+        formulaHint: '聯立 $f(x)=g(x)$ 找出積分上下限',
+      },
+      {
+        stepTitle: '步驟 2：決定細條方向——垂直軸（墊片）還是平行軸（柱殼）？',
+        metaphor: '想保住 $dx$ 不想反解 $x(y)$？繞水平軸畫垂直細條（墊片），繞鉛直軸也畫垂直細條（柱殼）！',
+        appliedExample: '繞 $x$ 軸 $\\Rightarrow$ 細條 $\\perp x$ 軸（墊片法）；繞 $y$ 軸 $\\Rightarrow$ 細條 $\\parallel y$ 軸（柱殼法）。',
+        diagramType: 'split',
+        formulaHint: '細條 $\\perp$ 軸 $\\to$ Washer；細條 $\\parallel$ 軸 $\\to$ Shell',
+      },
+      {
+        stepTitle: '步驟 3：在腦中把單一細條轉出 3D（寫出 $dV$）',
+        metaphor: '墊片看「外半徑 $R$、內半徑 $r$」；柱殼看「半徑 $r$、高度 $h$」並剪開攤平！（點進「互動實驗室」可拖曳 3D 逐步看！）',
+        appliedExample: '墊片：$dV = \\pi(R^2-r^2)dx$；柱殼：$dV = 2\\pi r h\\,dx$。',
+        diagramType: 'transform',
+        formulaHint: '若旋轉軸平移到 $y=c$ 或 $x=c$，記得修正距離！',
+      },
+      {
+        stepTitle: '步驟 4：積分堆疊所有切片，並檢查體積必為正數',
+        metaphor: '把無窮多片甜甜圈或洋蔥皮從 $a$ 積到 $b$，最後確認答案 $> 0$ 且合理！',
+        appliedExample: '$V = \\pi\\int_0^1 (x - x^4)\\,dx = \\frac{3\\pi}{10} > 0$。',
+        diagramType: 'verify',
+        formulaHint: '若算出負數，代表上下曲線減反或半徑寫反了！',
+      },
+    ],
+    mathEvolution: [
+      {
+        stage: '第一代（古希臘阿基米德 & 1635 卡瓦列里原理）：把立體切成薄片相加',
+        question: '不規則旋轉體（像酒桶、花瓶、球體）沒有小學的「底面積 $\\times$ 高」，怎麼算體積？',
+        breakthrough:
+          '卡瓦列里（Cavalieri）提出「切片原理」：把 3D 物體切成無窮多片極薄的截面 $A(x)$，體積就是截面積的累積 $V = \\int_a^b A(x)\\,dx$！圓盤法與墊片法正是令截面積 $A(x) = \\pi(R^2 - r^2)$ 的直接應用！',
+        deepDive: {
+          title: '3D 結構一次看懂：墊片法（切片 ⊥ 軸）vs. 柱殼法（剪開攤平 ∥ 軸）',
+          diagramType: 'washer-shell-3d',
+          diagramCaption: '左圖：垂直旋轉軸切出中空墊片 $\\pi(R^2-r^2)dx$；右圖：平行旋轉軸掃出薄壁圓筒，沿紅線剪開攤平立刻變成 $2\\pi r \\cdot h \\cdot dx$ 的長方體薄板！',
+          concepts: [
+            {
+              term: '1. 為什麼墊片法是 $\\pi(R^2 - r^2)$ 而不是 $\\pi(R - r)^2$？',
+              plainExplain: '墊片是一張實心大圓盤（面積 $\\pi R^2$）從正中間挖掉一個小圓洞（面積 $\\pi r^2$），所以剩餘面積必為 $\\pi R^2 - \\pi r^2 = \\pi(R^2 - r^2)$！舉例：$R=3, r=2$ 時真實環面積是 $9\\pi - 4\\pi = 5\\pi$，若錯算 $(3-2)^2\\pi$ 只剩 $1\\pi$，差了整整 5 倍！',
+              formula: 'dV_{\\text{washer}} = \\pi\\left([R(x)]^2 - [r(x)]^2\\right)dx',
+            },
+            {
+              term: '2. 為什麼柱殼法多了一個 $2\\pi r$？',
+              plainExplain: '柱殼法不是切圓盤，而是把薄壁空心圓筒剪開攤平：展開後的長方體薄板，長度正好是圓周長 $2\\pi r$、高度是 $h(x)$、厚度是 $dx$，所以體積 $= (2\\pi r) \\cdot h(x) \\cdot dx$！',
+              formula: 'dV_{\\text{shell}} = 2\\pi r(x) \\cdot h(x)\\,dx',
+            },
+          ],
+          miniExample: {
+            prompt: '快速直覺驗證：半徑 $R$、高 $H$ 的實心圓柱，兩種方法算起來一樣嗎？',
+            walkthrough: '墊片／圓盤法（沿高度切）：$\\int_0^H \\pi R^2\\,dy = \\pi R^2 H$；柱殼法（沿半徑剝洋蔥）：$\\int_0^R 2\\pi x \\cdot H\\,dx = 2\\pi H [\\frac{x^2}{2}]_0^R = \\pi R^2 H$，完美一致！',
+          },
+        },
+      },
+      {
+        stage: '第二代（從圓盤墊片到柱殼法）：破解「反解不出 $x(y)$」的困境',
+        question: '當曲線是 $y = 2x - x^2$ 或 $y = \\sin(x^2)$ 又要求「繞 $y$ 軸旋轉」時，墊片法得硬解出 $x(y)$ 根本卡死，怎麼辦？',
+        breakthrough:
+          '改換刀法！把細條改成**平行於旋轉軸**（沿 $x$ 方向掃描），於是產生「柱殼法（Cylindrical Shells）」——從此就算繞 $y$ 軸旋轉也能輕鬆保留 $dx$，完全不必反解原方程！',
+      },
+    ],
+    methodComparison: WASHER_VS_SHELL_ZH,
+    strategyTrainer: WASHER_VS_SHELL_TRAINER_ZH,
+    definition:
+      '設 2D 區域由曲線圍成並繞指定軸旋轉 $360^\\circ$：若截面垂直旋轉軸且外半徑為 $R$、內半徑為 $r$，**墊片法（Washer Method）**體積為 $V = \\pi\\int_a^b (R^2 - r^2)\\,dx$；若細條平行旋轉軸且半徑為 $r(x)$、高度為 $h(x)$，**柱殼法（Cylindrical Shell Method）**體積為 $V = 2\\pi\\int_a^b r(x)h(x)\\,dx$。',
+    formulas: [
+      {
+        name: '一般截面積切片法（第 13 課體積總源頭！）',
+        latex: 'V = \\lim_{\\|P\\| \\to 0} \\sum_{i=1}^n A(x_i^*)\\Delta x_i = \\int_a^b A(x)\\,dx',
+        variables: ['$A(x)$：垂直於 $x$ 軸在位置 $x$ 處的截面面積（圓盤、墊片、正方形、三角形皆適用！）'],
+        conditions: '$A(x)$ 在 $[a, b]$ 上連續。圓盤法與墊片法都是此公式在截面為圓／環時的特例！',
+        commonMisuse: '遇到非旋轉體（如四角錐、三角柱）仍硬套 $\\pi R^2$，忘記先把正方形邊長 $s(x)$ 用相似三角形表示出 $A(x)=s(x)^2$！',
+      },
+      {
+        name: '墊片法（Washer Method，切片 ⊥ 旋轉軸）',
+        latex: 'V = \\pi \\int_a^b \\left([R(x)]^2 - [r(x)]^2\\right)dx \\qquad (\\text{繞水平軸}) \\qquad \\text{或} \\qquad V = \\pi \\int_c^d \\left([R(y)]^2 - [r(y)]^2\\right)dy \\qquad (\\text{繞鉛直軸})',
+        variables: [
+          '$R(x)$：外半徑（較遠邊界到旋轉軸的垂直距離）',
+          '$r(x)$：內半徑（較近邊界到旋轉軸的垂直距離；實心無洞時 $r=0$）',
+        ],
+        conditions: '整個區間上必須滿足 $R \\ge r \\ge 0$；若旋轉軸平移至 $y = k$，則半徑為 $|f(x) - k|$。',
+        commonMisuse: '最致命錯誤：把 $R^2 - r^2$ 寫成 $(R - r)^2$！',
+      },
+      {
+        name: '柱殼法（Cylindrical Shell Method，細條 ∥ 旋轉軸）',
+        latex: 'V = 2\\pi \\int_a^b r(x)\\,h(x)\\,dx \\qquad (\\text{繞鉛直軸}) \\qquad \\text{或} \\qquad V = 2\\pi \\int_c^d r(y)\\,h(y)\\,dy \\qquad (\\text{繞水平軸})',
+        variables: [
+          '$r(x)$：柱殼半徑（細條到旋轉軸的距離；繞 $y$ 軸為 $x$，繞 $x=k$ 為 $|x-k|$）',
+          '$h(x)$：柱殼高度（上曲線減下曲線：$f_{\\text{上}}(x) - f_{\\text{下}}(x)$）',
+        ],
+        conditions: '細條全程不得跨越旋轉軸（$r(x) \\ge 0$ 且 $h(x) \\ge 0$）；前面係數是 $2\\pi$（圓周長）不是 $\\pi$！',
+        commonMisuse: '前面係數忘記乘 $2$ 寫成 $\\pi$，或繞偏心軸 $x=k$ 時忘記把半徑改成 $|x-k|$。',
+      },
+    ],
+    geometricMeaning:
+      '墊片法把 3D 體積想成一疊由左到右排列的中空「甜甜圈薄片」；柱殼法把 3D 體積想成由內到外套疊的空心「洋蔥圓筒」，每層剪開攤平就是體積 $2\\pi r h\\,dx$ 的長方體薄板。歡迎切換到「互動實驗室」拖曳 3D 視角並按步驟 1～4 親自觀察！',
+    solvingSteps: [
+      '畫 2D 草圖、標出旋轉軸，並聯立邊界曲線求出積分上下限。',
+      '選招：想保留 $dx$ 時，「繞水平軸選墊片法」、「繞鉛直軸選柱殼法」。',
+      '寫出關鍵距離：墊片找 $(R, r)$（遠減軸、近減軸）；柱殼找 $(r, h)$（條到軸、上減下）。',
+      '代入公式積分，並確認結果為正數！',
+    ],
+    workedExamples: [
+      {
+        id: 'ex-vol-1',
+        category: 'basic',
+        title: '例題 1（墊片法標準題）：y = √x 與 y = x² 繞 x 軸旋轉（對應 3D 實驗室！）',
+        problem: '求由 $y = \\sqrt{x}$ 與 $y = x^2$ 在第一象限所圍成的區域，繞 $x$ 軸旋轉所得之立體體積。',
+        given: '上曲線 $y = \\sqrt{x}$、下曲線 $y = x^2$，旋轉軸 $x$ 軸（$y=0$）',
+        find: '旋轉體體積 $V$',
+        steps: [
+          { expression: '\\sqrt{x} = x^2 \\implies x = x^4 \\implies x = 0,\\ 1', reason: '聯立兩曲線找出交點，決定積分區間 $[0, 1]$。' },
+          { expression: 'R(x) = \\sqrt{x}, \\qquad r(x) = x^2', reason: '在 $[0, 1]$ 上 $\\sqrt{x} \\ge x^2$，故外半徑 $R=\\sqrt{x}$、內半徑 $r=x^2$。' },
+          { expression: 'V = \\pi \\int_0^1 \\left((\\sqrt{x})^2 - (x^2)^2\\right)dx = \\pi \\int_0^1 (x - x^4)\\,dx', reason: '套用墊片法公式（先各自平方再相減！）。' },
+          { expression: '= \\pi \\left[\\frac{x^2}{2} - \\frac{x^5}{5}\\right]_0^1 = \\pi\\left(\\frac{1}{2} - \\frac{1}{5}\\right) = \\frac{3\\pi}{10}', reason: '套用 FTC 算出精確體積（約 $0.9425$，可至 3D 實驗室對照！）。' },
+        ],
+        answer: '$\\frac{3\\pi}{10}$',
+        verificationNote: '外包圓錐體積粗估約 $\\frac{\\pi}{3} \\approx 1.047$，扣除內部空心後得 $0.9425$ 完全合理！',
+      },
+      {
+        id: 'ex-vol-2',
+        category: 'course_style',
+        title: '例題 2（墊片法進階）：繞平移軸 y = -1 旋轉的半徑修正',
+        problem: '求由 $y = x$ 與 $y = x^2$ 在 $[0, 1]$ 圍成的區域，繞水平直線 $y = -1$ 旋轉所得之體積。',
+        given: '上曲線 $y = x$、下曲線 $y = x^2$，旋轉軸 $y = -1$',
+        find: '旋轉體體積 $V$',
+        steps: [
+          { expression: 'R(x) = x - (-1) = x + 1, \\qquad r(x) = x^2 - (-1) = x^2 + 1', reason: '關鍵步驟！旋轉軸在下方 $y=-1$，故外半徑與內半徑都要加上 $1$！' },
+          { expression: 'R^2 - r^2 = (x + 1)^2 - (x^2 + 1)^2 = (x^2 + 2x + 1) - (x^4 + 2x^2 + 1) = 2x - x^2 - x^4', reason: '各自展開平方後相減，常數項 $1$ 剛好消掉。' },
+          { expression: 'V = \\pi \\int_0^1 (2x - x^2 - x^4)\\,dx = \\pi\\left[x^2 - \\frac{x^3}{3} - \\frac{x^5}{5}\\right]_0^1 = \\pi\\left(1 - \\frac{1}{3} - \\frac{1}{5}\\right) = \\frac{7\\pi}{15}', reason: '套用 FTC 完成積分。' },
+        ],
+        answer: '$\\frac{7\\pi}{15}$',
+        verificationNote: '切記：繞偏心軸時是先修正半徑 $(y - c)$ 再平方，絕不是算完繞 $x$ 軸體積再加常數！',
+      },
+      {
+        id: 'ex-vol-3',
+        category: 'course_style',
+        title: '例題 3（柱殼法經典戰場）：y = 2x - x² 繞 y 軸旋轉（對應 3D 實驗室！）',
+        problem: '求由拋物線 $y = 2x - x^2$ 與 $x$ 軸所圍成的區域，繞 $y$ 軸旋轉所得之體積。',
+        given: '上曲線 $y = 2x - x^2$、下邊界 $y = 0$，繞 $y$ 軸旋轉',
+        find: '旋轉體體積 $V$',
+        steps: [
+          { expression: '2x - x^2 = x(2 - x) = 0 \\implies x \\in [0, 2]', reason: '找出拋物線與 $x$ 軸交點 $0$ 與 $2$（若用墊片法繞 $y$ 軸得反解 $x = 1 \\pm \\sqrt{1-y}$，超麻煩！改用柱殼法！）。' },
+          { expression: '\\text{殼半徑 } r(x) = x, \\qquad \\text{殼高度 } h(x) = 2x - x^2', reason: '細條平行於 $y$ 軸：距離 $y$ 軸為 $x$，高度為曲線值 $2x - x^2$。' },
+          { expression: 'V = 2\\pi \\int_0^2 x(2x - x^2)\\,dx = 2\\pi \\int_0^2 (2x^2 - x^3)\\,dx', reason: '套用柱殼法公式 $2\\pi\\int r\\cdot h\\,dx$（剪開攤平長板！）。' },
+          { expression: '= 2\\pi \\left[\\frac{2x^3}{3} - \\frac{x^4}{4}\\right]_0^2 = 2\\pi\\left(\\frac{16}{3} - 4\\right) = \\frac{8\\pi}{3}', reason: '兩行直接收工（約 $8.3776$，可至 3D 實驗室柱殼模式對照！）。' },
+        ],
+        answer: '$\\frac{8\\pi}{3}$',
+        verificationNote: '這就是柱殼法最大的價值：繞 $y$ 軸旋轉時，完全免除反解二次方程式的痛苦！',
+      },
+      {
+        id: 'ex-vol-4',
+        category: 'course_style',
+        title: '例題 4（一題雙解驗證）：同一旋轉體同時用「柱殼法」與「墊片法」算，答案完全一樣！',
+        problem: '由 $y = x^2$、$x = 1$ 與 $y = 0$ 圍成的區域，繞 $y$ 軸旋轉。請分別用**柱殼法（積 $dx$）**與**墊片法（積 $dy$）**求體積，驗證兩者相等！',
+        given: '$y = x^2$（$x \\in [0, 1]$，對應 $y \\in [0, 1]$），繞 $y$ 軸旋轉',
+        find: '兩種方法求出的體積 $V$',
+        steps: [
+          { expression: '\\text{【柱殼法 } dx\\text{】}\\ V = 2\\pi \\int_0^1 x \\cdot (x^2)\\,dx = 2\\pi \\left[\\frac{x^4}{4}\\right]_0^1 = \\frac{\\pi}{2}', reason: '細條平行 $y$ 軸：半徑 $x$、高度 $x^2$，直接對 $x$ 積分。' },
+          { expression: '\\text{【墊片法 } dy\\text{】}\\ R(y) = 1,\\ r(y) = \\sqrt{y} \\implies V = \\pi \\int_0^1 \\left(1^2 - (\\sqrt{y})^2\\right)dy = \\pi \\left[y - \\frac{y^2}{2}\\right]_0^1 = \\frac{\\pi}{2}', reason: '細條垂直 $y$ 軸：外半徑恆為 $1$、內半徑為 $x=\\sqrt{y}$，對 $y$ 積分同樣得 $\\frac{\\pi}{2}$！' },
+        ],
+        answer: '兩種方法皆得 $\\frac{\\pi}{2}$',
+        verificationNote: '幾何上這顆物體剛好是半徑 $1$、高 $1$ 的圓柱（體積 $\\pi$）挖掉內部拋物面碗（體積 $\\frac{\\pi}{2}$），剩餘確實是 $\\frac{\\pi}{2}$！',
+      },
+      {
+        id: 'ex-vol-5',
+        category: 'course_style',
+        title: '例題 5（第 13 課講義原題）：一般截面積法求四角錐體積 & 墊片法（y=x 與 y=x²）',
+        problem: '1) 證明底面為邊長 $a$ 之正方形、高為 $h$ 的四角錐體積為 $\\frac{1}{3}a^2 h$（第 13 課 p.23）；2) 求 $y = x$ 與 $y = x^2$ 所圍區域繞 $x$ 軸旋轉的體積（第 13 課 p.26）。',
+        given: '1) 距離頂點 $x$ 處正方形截面邊長 $s = \\frac{ax}{h}$；2) $R(x)=x, r(x)=x^2, x\\in[0,1]$',
+        find: '四角錐體積與旋轉體體積',
+        steps: [
+          { expression: '\\frac{s}{a} = \\frac{x}{h} \\implies A(x) = s^2 = \\frac{a^2 x^2}{h^2} \\implies V = \\int_0^h \\frac{a^2 x^2}{h^2}\\,dx = \\frac{a^2}{h^2}\\cdot\\frac{h^3}{3} = \\frac{1}{3}a^2 h', reason: '第 1 題用相似三角形寫出正方形截面積 $A(x)$，直接積分推導出國中背過的錐體公式！' },
+          { expression: 'V = \\pi \\int_0^1 \\left(x^2 - (x^2)^2\\right)dx = \\pi \\left[\\frac{x^3}{3} - \\frac{x^5}{5}\\right]_0^1 = \\frac{2\\pi}{15}', reason: '第 2 題套用墊片法 $A(x) = \\pi(x^2 - x^4)$ 算出精確體積 $\\frac{2\\pi}{15}$！' },
+        ],
+        answer: '1) $\\frac{1}{3}a^2 h$；2) $\\frac{2\\pi}{15}$',
+        verificationNote: '同理，半徑 $r$ 的球體截面為 $A(x) = \\pi(r^2-x^2)$，從 $-r$ 積到 $r$ 立刻推導出球體體積 $\\frac{4}{3}\\pi r^3$（第 13 課 p.22）！',
+      },
+    ],
+    commonErrors: [
+      {
+        title: '墊片法把 R² − r² 錯寫成 (R − r)²',
+        wrongLatex: 'V = \\pi \\int_a^b (R(x) - r(x))^2\\,dx',
+        rightLatex: 'V = \\pi \\int_a^b \\left([R(x)]^2 - [r(x)]^2\\right)dx',
+        whyWrong: '甜甜圈面積是大圓面積 $\\pi R^2$ 減小圓面積 $\\pi r^2$，不是半徑相減後再平方！',
+        howToAvoid: '永遠寫成兩項平方差 $\\pi(R^2 - r^2)$，並在代入前先確認 $R > r$。',
+      },
+      {
+        title: '柱殼法漏乘 2 或忘記修正偏心軸半徑',
+        wrongLatex: 'V = \\pi \\int_a^b x \\cdot h(x)\\,dx \\quad \\text{或繞 } x=-2 \\text{ 仍寫 } r=x',
+        rightLatex: 'V = 2\\pi \\int_a^b (x - (-2)) \\cdot h(x)\\,dx = 2\\pi \\int_a^b (x + 2)h(x)\\,dx',
+        whyWrong: '圓周長是 $2\\pi r$（不是 $\\pi r$），且半徑必須是細條到旋轉軸的真實距離！',
+        howToAvoid: '在圖上畫出從旋轉軸指向細條的箭頭，把距離直接寫成「右減左」或「上減下」。',
+      },
+    ],
+    quickReview: {
+      keyPoints: [
+        '墊片法（切片 $\\perp$ 軸）：$V = \\pi\\int (R^2 - r^2)\\,dx$（繞水平軸）或 $dy$（繞鉛直軸）。',
+        '柱殼法（細條 $\\parallel$ 軸）：$V = 2\\pi\\int r\\cdot h\\,dx$（繞鉛直軸）或 $dy$（繞水平軸）。',
+        '想保留 $dx$：繞 $x$ 軸用墊片法、繞 $y$ 軸用柱殼法！',
+      ],
+      whenToUse: '計算 2D 區域繞任意水平／鉛直直線旋轉而成的 3D 立體體積時。',
+      trapAlert: '墊片法必為 $R^2 - r^2$（絕非 $(R-r)^2$）；柱殼法係數必為 $2\\pi$（絕非 $\\pi$）！',
+      decisionTreeKey: 'integral',
+      examPatterns: [
+        {
+          examType: '題型 A：兩曲線夾層繞 x 軸（或 y=c）→ 墊片法',
+          triggerWords: '「繞 x 軸 / about the x-axis / about y = c」',
+          quickSteps: [
+            '找交點 $[a, b]$，標出外半徑 $R$ 與內半徑 $r$（到旋轉軸的距離）。',
+            '代 $V = \\pi\\int_a^b (R^2 - r^2)\\,dx$。',
+          ],
+          quickSample: {
+            problem: '$y=2$ 與 $y=1$ 在 $[0,3]$ 繞 $x$ 軸旋轉',
+            fastSolve: '$\\pi\\int_0^3 (2^2 - 1^2)\\,dx = \\pi(3)(3)$',
+            answer: '$9\\pi$',
+          },
+        },
+        {
+          examType: '題型 B：y=f(x) 繞 y 軸（或 x=c）→ 柱殼法',
+          triggerWords: '「繞 y 軸 / about the y-axis / Cylindrical Shells」',
+          quickSteps: [
+            '免反解！直接找半徑 $r(x) = |x - c|$ 與高度 $h(x) = f_{\\text{上}} - f_{\\text{下}}$。',
+            '代 $V = 2\\pi\\int_a^b r(x)h(x)\\,dx$。',
+          ],
+          quickSample: {
+            problem: '$y=x^2$ 在 $[0,2]$ 繞 $y$ 軸旋轉',
+            fastSolve: '$2\\pi\\int_0^2 x(x^2)\\,dx = 2\\pi[\\frac{x^4}{4}]_0^2$',
+            answer: '$8\\pi$',
+          },
+        },
+      ],
+    },
+    practice: [
+      {
+        id: 'prac-vol-1',
+        questionType: '基本計算',
+        difficulty: 'L1',
+        prompt: '將 $y = 2$ 與 $y = 1$ 在 $x \\in [0, 3]$ 所圍成的長方形區域繞 $x$ 軸旋轉，得到一個中空圓管。若體積寫成 $k\\pi$，求 $k$ 的數值。',
+        given: '$R(x) = 2$，$r(x) = 1$，$x \\in [0, 3]$',
+        find: '體積 $k\\pi$ 中的係數 $k$',
+        numericAnswer: 9,
+        tolerance: 0.01,
+        answerDisplay: '$k = 9$（體積 $9\\pi$）',
+        strategy: '套用墊片法 $V = \\pi\\int_0^3 (2^2 - 1^2)\\,dx$。',
+        steps: [
+          { expression: 'V = \\pi \\int_0^3 (2^2 - 1^2)\\,dx = \\pi \\int_0^3 3\\,dx = 9\\pi', reason: '注意是 $2^2 - 1^2 = 3$，不是 $(2-1)^2 = 1$！' },
+        ],
+        commonMistake: '錯算成 $(2-1)^2 \\times 3\\pi = 3\\pi$！',
+        hints: ['墊片法公式是 $\\pi\\int_a^b (R^2 - r^2)\\,dx$。', '先算 $2^2 - 1^2 = 3$，再從 $0$ 積到 $3$。'],
+        sourceType: 'self_authored',
+      },
+      {
+        id: 'prac-vol-2',
+        questionType: '基本計算',
+        difficulty: 'L2',
+        prompt: '將曲線 $y = x^2$ 與 $x$ 軸在 $x \\in [0, 2]$ 所圍成的區域，**繞 $y$ 軸旋轉**。使用柱殼法求體積，若體積為 $k\\pi$，求 $k$ 的數值。',
+        given: '$h(x) = x^2$，$r(x) = x$，$x \\in [0, 2]$',
+        find: '體積 $k\\pi$ 中的係數 $k$',
+        numericAnswer: 8,
+        tolerance: 0.01,
+        answerDisplay: '$k = 8$（體積 $8\\pi$）',
+        strategy: '套用柱殼法 $V = 2\\pi\\int_0^2 x \\cdot x^2\\,dx$。',
+        steps: [
+          { expression: 'V = 2\\pi \\int_0^2 x^3\\,dx = 2\\pi \\left[\\frac{x^4}{4}\\right]_0^2 = 2\\pi \\cdot 4 = 8\\pi', reason: '代入 $2^4/4 = 4$ 再乘上 $2\\pi$。' },
+        ],
+        commonMistake: '忘記前面係數是 $2\\pi$ 而少乘 $2$ 答成 $4$。',
+        hints: ['柱殼法繞 $y$ 軸公式是 $2\\pi\\int_a^b x\\cdot f(x)\\,dx$。', '計算 $2\\pi\\int_0^2 x^3\\,dx$。'],
+        sourceType: 'self_authored',
+      },
+      {
+        id: 'prac-vol-3',
+        questionType: '常見陷阱題',
+        difficulty: 'L2',
+        prompt: '使用墊片法計算外半徑 $R$、內半徑 $r$ 的旋轉體時，為什麼公式必須是 $\\pi(R^2 - r^2)$ 而不是 $\\pi(R - r)^2$？',
+        given: '外半徑 $R$、內半徑 $r$（$R > r > 0$）',
+        find: '正確幾何理由',
+        options: [
+          '空心圓環面積是「外圓面積 $\\pi R^2$ 減去內洞面積 $\\pi r^2$」，而非以 $(R-r)$ 為半徑的小圓面積',
+          '其實兩者相等，只是展開寫法不同',
+          '因為 $R - r$ 可能是負數',
+          '因為柱殼法才用 $(R-r)^2$',
+        ],
+        correctOptionIndex: 0,
+        answerDisplay: '空心圓環面積是「外圓面積 $\\pi R^2$ 減去內洞面積 $\\pi r^2$」，而非以 $(R-r)$ 為半徑的小圓面積',
+        strategy: '幾何面積相減：大圓盤扣掉同心小圓洞，必為 $\\pi R^2 - \\pi r^2$。',
+        steps: [
+          { expression: 'A_{\\text{ring}} = \\pi R^2 - \\pi r^2 = \\pi(R^2 - r^2) \\neq \\pi(R - r)^2', reason: '大圓減小圓的面積差。' },
+        ],
+        commonMistake: '誤把兩函數先相減 $f(x)-g(x)$ 再平方。',
+        hints: ['想像一張半徑 $3$ 的大圓紙片，從中間剪掉一個半徑 $2$ 的小圓，剩下幾 $\\pi$？', '比對 $3^2 - 2^2 = 5$ 與 $(3-2)^2 = 1$！'],
+        sourceType: 'self_authored',
+      },
+      {
+        id: 'prac-vol-4',
+        questionType: '公式選擇與套用',
+        difficulty: 'L2',
+        prompt: '欲將 $y = \\sin(x^2)$ 在 $x \\in [0, \\sqrt{\\pi}]$ 與 $x$ 軸圍成的區域**繞 $y$ 軸旋轉**求體積，最應該選用哪種方法？',
+        given: '$y = \\sin(x^2)$，$x \\in [0, \\sqrt{\\pi}]$，繞 $y$ 軸旋轉',
+        find: '最佳方法與理由',
+        options: [
+          '柱殼法：$2\\pi\\int_0^{\\sqrt{\\pi}} x\\sin(x^2)\\,dx$，無須反解 $x(y)$ 且剛好可直接 $u=x^2$ 代換！',
+          '墊片法：直接寫 $\\pi\\int_0^{\\sqrt{\\pi}} \\sin^2(x^2)\\,dx$',
+          '墊片法：把 $y=\\sin(x^2)$ 反解成 $x(y)$ 再對 $y$ 積分',
+          '兩者都無法手算',
+        ],
+        correctOptionIndex: 0,
+        answerDisplay: '柱殼法：$2\\pi\\int_0^{\\sqrt{\\pi}} x\\sin(x^2)\\,dx$，無須反解 $x(y)$ 且剛好可直接 $u=x^2$ 代換！',
+        strategy: '繞 $y$ 軸旋轉又要保住 $dx$，立刻選柱殼法；多出來的 $x$ 剛好配成 $du = 2x\\,dx$（算出來體積正好是 $2\\pi$！）。',
+        steps: [
+          { expression: 'V = 2\\pi \\int_0^{\\sqrt{\\pi}} x\\sin(x^2)\\,dx \\xrightarrow{u=x^2} \\pi \\int_0^{\\pi} \\sin u\\,du = \\pi[-\\cos u]_0^{\\pi} = 2\\pi', reason: '柱殼法＋變數代換兩行秒殺！' },
+        ],
+        commonMistake: '繞 $y$ 軸卻套用繞 $x$ 軸的墊片法 $\\pi\\int [f(x)]^2 dx$。',
+        hints: ['若要對 $x$ 積分且繞 $y$ 軸旋轉，細條是平行還是垂直 $y$ 軸？', '看看柱殼法多出來的 $x$ 乘上 $\\sin(x^2)$ 有沒有很眼熟（$u$-sub）？'],
+        sourceType: 'self_authored',
+      },
+    ],
+    visualization: {
+      labId: 'volume-3d',
+      title: '3D 墊片法（Washer）與柱殼法（Shell）四步驟漸進互動實驗室',
+      learningGoal: '透過可拖曳旋轉的 3D 圖形與「步驟 1～4」漸進切換，親眼看見墊片法的空心甜甜圈切片與柱殼法「剪開攤平成長方體薄板」的幾何本質！',
+      parameters: [
+        { name: '方法模式', meaning: '切換墊片法（y=√x 與 y=x² 繞 x 軸）或柱殼法（y=2x-x² 繞 y 軸）', range: 'Washer / Shell' },
+        { name: '步驟 1～4', meaning: '從 2D 區域 → 3D 掃描 → 抽出單片／剪開攤平 → 堆疊積分', range: 'Step 1 ~ 4' },
+        { name: '切片數 n & 聚焦片', meaning: '控制切片密度與放大觀察單一片的 R, r 或 r, h', range: '4 ~ 20' },
+      ],
+      visualMeaning: '拖曳畫面可自由轉動 3D 視角；柱殼法步驟 3 特別附上「沿紅線剪開攤平成 $2\\pi x \\cdot h(x) \\cdot dx$ 薄板」的展開圖！',
+      explorationQuestions: [
+        '在墊片法模式點「步驟 3」，拖曳滑桿觀察外半徑 R=√x（綠）與內半徑 r=x²（紅）如何隨 x 變化？',
+        '切換到柱殼法模式點「步驟 3」，對照上方 3D 紅線與下方剪開攤平的長方體薄板，看懂 2πx 從哪裡來！',
+      ],
+      boundaryNote: '無論選用墊片法或柱殼法，當切片數 n → ∞ 時都會收斂到完全相同的真實 3D 體積。',
+    },
+  },
+};

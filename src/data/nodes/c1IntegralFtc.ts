@@ -1,4 +1,5 @@
 import { KnowledgeNode } from '../../types/curriculum';
+import { RIEMANN_MODERN_ZH } from '../comparisons/riemannModern';
 export const c1IntegralFtc: KnowledgeNode = {
 id: 'C1-INTEGRAL-FTC',
 moduleId: 'M06',
@@ -17,10 +18,9 @@ learningObjectives: [
 '連結藥學中「血中濃度－時間曲線下面積（AUC）」與函數平均值的計算',
 ],
 contentStatus: 'verified',
-needsLectureCheck: ['第 15 週「體積」是否涵蓋旋轉體圓盤法與殼層法，需依課堂講義確認'],
 sections: {
 oneLineSummary: '定積分把曲線下切成無限多根細長條加總起來；微積分基本定理告訴我們：只要找到反導數 $F(x)$，總面積就是 $F(b) - F(a)$。',
-problemSolved: '現實中變化率一直在變（例如藥物剛注入體內時濃度高、後來逐漸下降），無法直接用「長 $\\times$ 寬」算總暴露量（AUC）或總位移，必須靠積分把每一瞬間的貢獻加總。',
+problemSolved: '現實中變化率一直在變（例如藥物剛注入體內時濃度高、後來逐漸下降，或是手機感測器每秒測到的加速度），無法直接用「長 $\\times$ 寬」算總暴露量（AUC）、總位移、總電量或機率面積，必須靠積分把每一瞬間的貢獻加總。在沒有解析公式或沒有初等反導數（如常態分布 $e^{-x^2}$）時，電腦更是靠黎曼和的演化版本進行數值積分！',
 intuition: '如果你知道水龍頭每分鐘的流速 $f(t)$，把時間切得很細算出每小段流出的水量再全部加起來就是黎曼和；而微積分基本定理說，總累積水量剛好等於「結束時的水位 $F(b)$ 減去開始時的水位 $F(a)$」。',
 juniorGuide: {
 analogyTitle: '國一小學算長方形面積，切細加起來就能算任何彎曲圖形！',
@@ -79,12 +79,20 @@ choices: [
 { label: '對 $C(t)$ 從 $0$ 到 $4$ 做定積分', isCorrect: true, feedback: '沒錯！曲線下面積（AUC）就是定積分 $\\int_0^4 C(t)\\,dt$。' },
 ],
 },
+{
+scenario: '臨床試驗只在 $t = 0, 1, 2, 4, 8$ 小時抽血測得離散藥物濃度（沒有公式），或想算常態分布 $\\int_0^1 e^{-x^2}\\,dx$',
+question: '實務上應該怎麼求面積？',
+choices: [
+{ label: '硬找初等反導數並手算 FTC $F(b)-F(a)$', isCorrect: false, feedback: '離散抽血數據根本沒有解析公式，而 $e^{-x^2}$ 已被證明沒有初等反導數，手算 FTC 會直接卡關！' },
+{ label: '用電腦數值積分（黎曼和的梯形法／辛普森法／高斯求積升級版）', isCorrect: true, feedback: '完全正確！臨床藥動學用梯形法算離散 AUC，科學計算（如 Python SciPy）用高斯／自適應求積算 $e^{-x^2}$，核心都是黎曼和「切段加權加總」的精神！' },
+],
+},
 ],
 mathEvolution: [
 {
-stage: '第一代：阿基米德窮竭法（切長條估計）',
-question: '曲線底下不是直的，怎麼算面積？',
-breakthrough: '把底邊切成 $n$ 塊長方形：一組全部畫在曲線「裡面」（下黎曼和 $L_n$），另一組全部包在曲線「外面」（上黎曼和 $U_n$），真實面積一定被夾在中間：$L_n \\le \\text{面積} \\le U_n$。',
+stage: '第一代（約西元前 250 年）：阿基米德窮竭法（切長條夾擠面積）',
+question: '曲線底下不是直的，怎麼算圓面積或拋物線弓形面積？',
+breakthrough: '古希臘阿基米德首創「窮竭法」：用內接多邊形（低估）與外切多邊形（高估）夾擠面積；轉換成現代長方形切割，就是下黎曼和 $L_n \\le \\text{面積} \\le U_n$。',
 deepDive: {
 title: '圖解窮竭法：分割 $P$、上和 $U_f(P)$ 與下和 $L_f(P)$',
 diagramType: 'archimedes-exhaustion',
@@ -112,9 +120,9 @@ walkthrough: '$L_2 = 0^2(1) + 1^2(1) = 1$，$U_2 = 1^2(1) + 2^2(1) = 5$，真實
 },
 },
 {
-stage: '第二代：黎曼積分（Riemann Integral）的嚴格定義',
-question: '什麼時候能說「面積真的存在」？',
-breakthrough: '當切得越來越細（$n \\to \\infty$ 或最大寬度 $\\|P\\| \\to 0$）時，如果上黎曼和 $U_n$ 往下壓、下黎曼和 $L_n$ 往上頂，最後撞到同一個極限數字（$U_n - L_n \\to 0$），這個共同極限就叫「黎曼積分」$\\int_a^b f(x)\\,dx$！',
+stage: '第二代（1823 柯西 → 1854 黎曼 → 1875 達布）：黎曼積分的嚴格誕生',
+question: '17 世紀牛頓與萊布尼茲已會用反導數算面積，但遇到有跳躍點或傅立葉級數的不連續函數時，到底什麼時候「面積真的存在」？',
+breakthrough: '1823 年柯西先為連續函數建立積分極限；1854 年德國數學家黎曼（Bernhard Riemann）在研究傅立葉級數的就職論文中正式提出「黎曼積分」，容許函數有許多不連續點（1875 年達布再改寫為等價的上下和 $U_n - L_n \\to 0$），奠定了現代微積分的嚴格地基！',
 deepDive: {
 title: '一次看懂「黎曼積分」的所有核心概念',
 diagramType: 'riemann-integral',
@@ -131,7 +139,7 @@ formula: 'S(f, P) = \\sum_{i=1}^n f(c_i)\\Delta x_i',
 },
 {
 term: '3. 黎曼可積條件與定積分符號',
-plainExplain: '當 $\\|P\\| \\to 0$ 時，不論樣點 $c_i$ 怎麼挑，黎曼和都收斂到同一個值（等價於 $U_f(P) - L_f(P) \\to 0$），這就是定積分：$\\int$ 是拉長的 S（Sum 加總），$dx$ 是極窄的寬度 $\\Delta x$。',
+plainExplain: '當 $\\|P\\| \\to 0$ 時，不論樣點 $c_i$ 怎麼挑，黎曼和都收斂到同一個值（等價於達布上下和 $U_f(P) - L_f(P) \\to 0$），這就是定積分：$\\int$ 是拉長的 S（Sum 加總），$dx$ 是極窄的寬度 $\\Delta x$。',
 formula: '\\int_a^b f(x)\\,dx = \\lim_{\\|P\\| \\to 0} \\sum_{i=1}^n f(c_i)\\Delta x_i',
 },
 {
@@ -146,8 +154,8 @@ walkthrough: '直線在 $[-2, -0.5]$ 位於 $x$ 軸下方（負三角形面積 $
 },
 },
 {
-stage: '第三代：微積分基本定理（FTC）的超級捷徑',
-question: '每次都要算無限多根長條加總太慢了，怎麼辦？',
+stage: '第三代（17 世紀末 牛頓・萊布尼茲）：微積分基本定理（FTC）的解析捷徑',
+question: '每次都要算無限多根長條加總太慢了，有函數公式時怎麼快速手算？',
 breakthrough: '牛頓與萊布尼茲發現微分與積分互為反運算！不必硬算黎曼和的極限，只要找出反導數 $F(x)$，算出 $F(b) - F(a)$ 就等於黎曼積分的極限！',
 deepDive: {
 title: '圖解 FTC：為什麼「面積的微分」剛好等於「曲線高度」？',
@@ -161,7 +169,7 @@ formula: '\\frac{d}{dx} \\int_a^x f(t)\\,dt = f(x)',
 },
 {
 term: '2. FTC 第二部分（牛頓-萊布尼茲公式）',
-plainExplain: '既然面積函數 $A(x)$ 就是 $f(x)$ 的反導數 $F(x)$（頂多差一個常數），那麼從 $a$ 到 $b$ 的總面積就是 $F(b) - F(a)$！從此再也不用算無限多根長條的極限。',
+plainExplain: '既然面積函數 $A(x)$ 就是 $f(x)$ 的反導數 $F(x)$（頂多差一個常數），那麼從 $a$ 到 $b$ 的總面積就是 $F(b) - F(a)$！從此有反導數的題目再也不用算無限多根長條。',
 formula: '\\int_a^b f(x)\\,dx = F(b) - F(a)',
 },
 ],
@@ -171,7 +179,37 @@ walkthrough: '用黎曼和要算 $\\lim_{n\\to\\infty}\\sum \\frac{8i^2}{n^3}$ �
 },
 },
 },
+{
+stage: '第四代（20 世紀至今）：電腦數值積分實戰 & 勒貝格等現代積分大家族',
+question: '黎曼積分只是為了考試手算嗎？現代電腦還在用嗎？除了黎曼積分還有別種積分嗎？',
+breakthrough: '恰恰相反！真實世界多數問題沒有反導數或只有離散數據，現代電腦（Python/MATLAB、臨床 AUC、感測器導航）天天都在跑「黎曼和的升級版（梯形法／辛普森／高斯求積）」；而在高階數學、現代機率與金融中，更演化出勒貝格積分、斯蒂爾傑斯積分、伊藤積分與蒙地卡羅積分！',
+deepDive: {
+title: '現代應用、電腦數值求積與其他五大積分形式',
+diagramType: 'riemann-integral',
+diagramCaption: '黎曼和的「切分加總」思想是現代電腦數值積分的骨幹；面對更複雜或高維度的問題，則延伸出不同積分家族。',
+concepts: [
+{
+term: '1. 電腦運算其實超愛用「黎曼和的精神」！（但會升級屋頂）',
+plainExplain: '電腦不用低效的平頂長方形（誤差 $O(h)$），而是把 $\\sum f(c_i)\\Delta x_i$ 升級成「斜線屋頂的梯形法」$O(h^2)$、「拋物線屋頂的辛普森法」$O(h^4)$，以及自動挑黃金樣點的「高斯／自適應求積」（如 `scipy.integrate.quad`），幾十個點就能精準到小數點後 15 位！',
+formula: '\\int_a^b f(x)\\,dx \\approx \\sum_{i=1}^n w_i f(x_i) \\quad (\\text{梯形法 / 辛普森 / 高斯求積})',
+},
+{
+term: '2. 現行真實世界的四大應用',
+plainExplain: '① 臨床藥學：對離散抽血濃度用梯形法算 $\\text{AUC}$；② 手機與自駕車 IMU 感測器：把每秒百次取樣的加速度數值積分換成速度與位移；③ 電池管理與工程 FEA：積分電流求電量（Ah）與機翼受力；④ 3D 遊戲光線追蹤與 AI：計算光影渲染與機率期望值。',
+},
+{
+term: '3. 除了黎曼積分，還有哪些其他積分形式？',
+plainExplain: '• 達布積分（Darboux）：用上／下和夾擠，與黎曼積分完全等價。• 黎曼－斯蒂爾傑斯積分 $\\int f\\,dg$：把離散加總 $\\sum$ 與連續積分 $\\int$ 統一。• 勒貝格積分（Lebesgue，1902）：不切橫軸 $x$ 而改「切縱軸高度 $y$」，像數零錢先依面額分類再乘個數，能處理極破碎函數，是現代機率論與量子力學的標準！• 伊藤積分（Itô）：處理金融選擇權與布朗運動隨機雜訊。• 蒙地卡羅積分：高維度（如 100 維 AI 積分）改用隨機撒飛鏢估算。',
+},
 ],
+miniExample: {
+prompt: '為什麼勒貝格積分「切縱軸」比黎曼「切橫軸」更強？',
+walkthrough: '想像函數「有理數高度為 $1$、無理數高度為 $0$」（狄利克雷函數）：切橫軸時每段都同時有 $0$ 和 $1$，上和永遠是 $1$、下和永遠是 $0$，黎曼不可積！但勒貝格直接依高度分類：高度 $1$ 的點測度為 $0$，高度 $0$ 的點測度為 $1$，輕鬆算出積分 $= 1\\cdot 0 + 0\\cdot 1 = 0$！',
+},
+},
+},
+],
+methodComparison: RIEMANN_MODERN_ZH,
 definition: '將 $[a, b]$ 分割為 $n$ 段，取每段最小值組成的長條面積和為**下黎曼和 $L_n$**，取最大值組成**上黎曼和 $U_n$**。若 $\\lim_{n\\to\\infty} L_n = \\lim_{n\\to\\infty} U_n$，則稱 $f$ 在 $[a, b]$ **黎曼可積**，該極限即定積分 $\\int_a^b f(x)\\,dx$。當 $f$ 連續且 $F\'(x)=f(x)$ 時，微積分基本定理給出 $\\int_a^b f(x)\\,dx = F(b) - F(a)$。',
 formulas: [
 {
@@ -189,11 +227,18 @@ conditions: '$f$ 連續且 $g, h$ 皆可微；若下限為常數則 $g\'(x)=0$ �
 commonMisuse: '上下限都是函數時，忘記減去下限的 $f(g(x))\\cdot g\'(x)$，或把下限交換成負號時正負出錯。',
 },
 {
-name: '函數平均值與藥學 AUC',
-latex: 'f_{\\text{avg}} = \\frac{1}{b - a} \\int_a^b f(x)\\,dx',
-variables: ['$b - a$：區間長度'],
+name: '函數平均值（積分均值定理）與藥學 AUC',
+latex: 'f_{\\text{avg}} = \\frac{1}{b - a} \\int_a^b f(x)\\,dx = f(c) \\quad (\\exists c \\in (a, b))',
+variables: ['$b - a$：區間長度', '$f(c)$：積分均值定理保證存在某點 $c$ 的高度等於平均值'],
 conditions: '$b > a$ 且 $f$ 在 $[a, b]$ 連續。',
 commonMisuse: '算平均值時忘記除以區間長度 $(b-a)$。',
+},
+{
+name: '兩曲線間幾何面積（對 x 軸「上減下」或對 y 軸「右減左」，第 13 課！）',
+latex: '\\text{Area} = \\int_a^b [f_{\\text{上}}(x) - g_{\\text{下}}(x)]\\,dx \\qquad \\text{或} \\qquad \\text{Area} = \\int_c^d [f_{\\text{右}}(y) - g_{\\text{左}}(y)]\\,dy',
+variables: ['$f_{\\text{上}}, g_{\\text{下}}$：對 $x$ 積分時的上下邊界曲線', '$f_{\\text{右}}, g_{\\text{左}}$：對 $y$ 積分時的左右邊界曲線'],
+conditions: '若曲線在區間內相交或跨過 $x$ 軸，求「幾何總面積」必須拆段加絕對值 $\\int |f-g|$！',
+commonMisuse: '區域左右邊界單純、上下邊界卻要拆兩段時，沒發現「改對 $y$ 軸積分」只要一條式子就能秒殺！',
 },
 ],
 geometricMeaning: '當 $f(x) \\ge 0$ 時，定積分就是曲線與 $x$ 軸圍成的面積；若 $f(x) < 0$，該部分在積分中會算成負面積（有向淨面積）。',
@@ -266,6 +311,35 @@ steps: [
 ],
 answer: '$2\\sqrt{2} - 7$',
 verificationNote: '估算檢查：$2(1.414) - 7 \\approx -4.172$（因區間內 $5\\sec^2 x$ 遠大於 $2\\sec x\\tan x$，被積函數為負，積分結果為負合理）。',
+},
+{
+id: 'ex-ftc-5',
+category: 'course_style',
+title: '第 13 課講義精選：有向面積 vs. 絕對值總幾何面積 ∫|x² - x| dx',
+problem: '求 $y = x^2 - x$ 在區間 $[0, 2]$ 與 $x$ 軸圍成的「總幾何面積」$\\int_0^2 |x^2 - x|\\,dx$（第 13 課範例）。',
+given: '$f(x) = x^2 - x = x(x - 1)$，區間 $[0, 2]$',
+find: '總幾何面積（必 $\\ge 0$）',
+steps: [
+{ expression: 'x^2 - x \\le 0 \\text{ on } [0, 1];\\qquad x^2 - x \\ge 0 \\text{ on } [1, 2]', reason: '先找出 $x$ 軸交點 $x=1$：在 $[0, 1]$ 曲線位於 $x$ 軸下方，必須翻號成 $x - x^2$！' },
+{ expression: '\\int_0^2 |x^2 - x|\\,dx = \\int_0^1 (x - x^2)\\,dx + \\int_1^2 (x^2 - x)\\,dx = \\frac{1}{6} + \\frac{5}{6} = 1', reason: '分段各自積出正面積再相加，總幾何面積 $= 1$（若不加絕對值算有向積分只得 $\\frac{2}{3}$！）。' },
+],
+answer: '$1$',
+verificationNote: '考場必分清：「定積分（Signed Area）」允許正負抵銷，「總面積（Total Geometric Area）」下方區域一定要翻正！',
+},
+{
+id: 'ex-ftc-6',
+category: 'course_style',
+title: '第 13 課講義精選：改對 y 軸積分秒殺兩曲線面積（y² = 2x + 6 與 y = x - 1）',
+problem: '求拋物線 $y^2 = 2x + 6$ 與直線 $y = x - 1$ 所圍成的封閉區域面積（第 13 課講義範例）。',
+given: '$x = \\frac{1}{2}y^2 - 3$（左邊界）、$x = y + 1$（右邊界）',
+find: '封閉區域面積',
+steps: [
+{ expression: '\\frac{1}{2}y^2 - 3 = y + 1 \\implies y^2 - 2y - 8 = 0 \\implies (y - 4)(y + 2) = 0 \\implies y = -2,\\ 4', reason: '若對 $x$ 積分必須拆成兩段還帶根號！改寫成 $x(y)$ 對 $y$ 積分，只需一條積分！' },
+{ expression: '\\text{Area} = \\int_{-2}^4 \\left[(y + 1) - \\left(\\frac{1}{2}y^2 - 3\\right)\\right]dy = \\int_{-2}^4 \\left(-\\frac{1}{2}y^2 + y + 4\\right)dy', reason: '用「右曲線減左曲線」對 $y$ 從 $-2$ 積到 $4$。' },
+{ expression: '= \\left[-\\frac{1}{6}y^3 + \\frac{1}{2}y^2 + 4y\\right]_{-2}^4 = \\left(-\\frac{32}{3} + 8 + 16\\right) - \\left(\\frac{4}{3} + 2 - 8\\right) = \\frac{40}{3} - \\left(-\\frac{14}{3}\\right) = 18', reason: '免根號、免分段，3 行直接算出精確面積 $18$！' },
+],
+answer: '$18$',
+verificationNote: '第 13 課精髓：遇到橫向開口拋物線 $x = g(y)$，果斷把積分軸換成 $dy$（右減左）能省掉一半計算時間！',
 },
 ],
 commonErrors: [

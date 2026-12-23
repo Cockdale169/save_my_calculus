@@ -41,7 +41,15 @@ export const SpotlightSearch: React.FC<SpotlightSearchProps> = ({ open, onClose 
       subtitle: lang === 'en' ? n.title : n.englishTitle,
       path: `/module/${n.id}`,
       kind: 'module',
-      badges: [...n.courseTags, n.priority],
+      badges: [
+        n.courseTags.includes('HS')
+          ? (lang === 'en' ? 'HS Bridge' : '高中先備')
+          : n.courseTags.includes('C1')
+          ? (lang === 'en' ? 'Calculus I' : '微積分（一）')
+          : n.courseTags.includes('C2')
+          ? (lang === 'en' ? 'Calculus II' : '微積分（二）')
+          : (lang === 'en' ? 'Biomed' : '生醫應用'),
+      ],
     }));
     return [...modules, ...QUICK_PAGES];
   }, [lang]);
@@ -133,7 +141,7 @@ export const SpotlightSearch: React.FC<SpotlightSearchProps> = ({ open, onClose 
                   </div>
                 </div>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.35rem', flexShrink: 0 }}>
-                  {item.badges.slice(0, 2).map((b) => (
+                  {item.badges.slice(0, 1).map((b) => (
                     <span key={b} className="badge badge-ext">{b}</span>
                   ))}
                   <ArrowRight size={14} color="var(--text-muted)" />

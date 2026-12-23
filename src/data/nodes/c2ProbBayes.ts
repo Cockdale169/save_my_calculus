@@ -1,9 +1,10 @@
 import { KnowledgeNode } from '../../types/curriculum';
+import { BAYES_PARADIGM_ZH, BAYES_TRAINER_ZH } from '../comparisons/bayesParadigm';
 export const c2ProbBayes: KnowledgeNode = {
 id: 'C2-PROB-BAYES',
 moduleId: 'M09',
-title: '條件機率與貝氏定理',
-englishTitle: "Conditional Probability & Bayes' Theorem",
+title: '條件機率、貝氏定理與貝葉斯全觀念特輯',
+englishTitle: "Conditional Probability, Bayes' Theorem & Bayesian Concepts",
 courseTags: ['C2', 'HS', 'APP'],
 weeks: { C2: [8, 9] },
 priority: 'P0',
@@ -12,9 +13,10 @@ prerequisites: ['HS-DIAG-ALGEBRA'],
 related: ['C2-RV-DISCRETE'],
 nextNodes: ['C2-RV-DISCRETE'],
 learningObjectives: [
-'正確區分 P(A|B) 與 P(B|A)，避免「條件倒置謬誤」',
-'使用全機率定理拆解陽性檢驗總機率 P(+)',
-'套用貝氏定理計算臨床篩檢的陽性預測值（PPV）',
+'正確區分 P(A|B) 與 P(B|A)，避免「條件倒置」與「基礎率忽略／檢察官謬誤」',
+'掌握貝氏四大核心要素（先驗 Prior、概似 Likelihood、證據 Evidence、後驗 Posterior）與勝算比／貝氏因子',
+'熟練運用全機率定理與貝氏定理計算臨床 PPV、序列更新（兩次檢驗）與樸素貝氏分類',
+'理解貝氏學派與頻率學派的世界觀差異，以及現代 AI 與科學計算的實戰應用',
 ],
 contentStatus: 'verified',
 sections: {
@@ -32,28 +34,125 @@ stepByStepDecode: [
 },
 mathEvolution: [
 {
-stage: '第一代：古典機率（數一樣可能的格子）',
-question: '所有結果機率都一樣時怎麼算？',
-breakthrough: '直接用「符合條件的格數 $\\div$ 全部格數」。',
+stage: '第一代（1763 貝葉斯 & 1774 拉普拉斯）：從「正推結果」到「由果推因的逆機率」',
+question: '已知原因推算結果很容易，但看到現象（如檢驗陽性、實驗數據）時，該如何反過來推論背後原因的機率？',
+breakthrough: '英國牧師湯瑪斯・貝葉斯（Thomas Bayes）提出「逆機率」草稿，1763 年由好友普萊斯代為發表；1774 年法國數學家拉普拉斯獨立寫出今日的通用公式，建立「後驗 $\\propto$ 概似度 $\\times$ 先驗」的理性更新法則！',
+deepDive: {
+title: '貝氏定理四大核心要素：先驗、概似、證據與後驗',
+diagramType: 'bayes-flow',
+diagramCaption: '貝氏更新就像大腦的學習迴路：拿舊信念（先驗）乘上新證據的合理度（概似），正規化後得到更新後的新信念（後驗），並成為下一輪的新先驗！',
+concepts: [
+{
+term: '1. 先驗機率 Prior $P(H)$',
+plainExplain: '在看到任何新證據前，對假設 $H$ 的初始機率估計（例如某疾病在族群中的基礎盛行率 $1\\%$）。',
 },
 {
-stage: '第二代：條件機率與貝氏更新',
-question: '當我們拿到「新線索（例如快篩陽性）」時，怎麼更新原本的判斷？',
-breakthrough: '把原本的大樣本空間縮小成「只看陽性那群人」，用貝氏定理把「廠商試劑敏感度」正確反轉成「病人真正患病的機率」！',
+term: '2. 概似度 Likelihood $P(E \\mid H)$',
+plainExplain: '假設 $H$ 成立時，觀測到證據 $E$ 的機率（例如「真有病的人測出陽性」的敏感度 $95\\%$）。注意：它是證據的機率，不是假設本身的機率！',
+},
+{
+term: '3. 邊際證據 Evidence $P(E)$ 與後驗 Posterior $P(H \\mid E)$',
+plainExplain: '分母 $P(E)$ 把所有可能假設下產生證據 $E$ 的機率加總（確保總機率為 $1$）；分子除以分母就得到更新後的後驗機率 $P(H \\mid E)$。',
+formula: 'P(H \\mid E) = \\frac{P(E \\mid H)\\,P(H)}{P(E)} \\quad \\Longleftrightarrow \\quad \\text{後驗} \\propto \\text{概似度} \\times \\text{先驗}',
 },
 ],
+},
+},
+{
+stage: '第二代（勝算比與序列更新）：用「貝氏因子」一眼看穿證據有多強！',
+question: '每次都要算複雜的全機率分母 $P(E)$ 好麻煩，連續做兩次獨立快篩又要重算嗎？',
+breakthrough: '把公式改成「勝算形式（Odds Form）」：後驗勝算 $=$ 貝氏因子（概似比）$\\times$ 先驗勝算！做 $k$ 次獨立檢驗只要連乘 $k$ 次貝氏因子，而且「昨天的後驗，就是今天的新先驗」！',
+deepDive: {
+title: '勝算比（Odds）、貝氏因子（Bayes Factor）與序列更新',
+diagramType: 'bayes-flow',
+diagramCaption: '每獲得一筆獨立新證據，就把當前的勝算乘上該證據的貝氏因子 $BF$，一路動態更新！',
+concepts: [
+{
+term: '1. 貝氏因子（Bayes Factor / 陽性概似比 $LR^+$）',
+plainExplain: '定義為 $BF = \\frac{P(E \\mid H)}{P(E \\mid H^c)}$，衡量「這筆證據支持 $H$ 的力道是支持 $H^c$ 的幾倍」。例如敏感度 $95\\%$、偽陽性率 $10\\%$ 時，$LR^+ = 9.5$，代表一次陽性讓患病勝算暴增 $9.5$ 倍！',
+formula: '\\frac{P(H \\mid E)}{P(H^c \\mid E)} = \\frac{P(E \\mid H)}{P(E \\mid H^c)} \\times \\frac{P(H)}{P(H^c)}',
+},
+{
+term: '2. 序列更新（Sequential Updating）',
+plainExplain: '第一次檢驗完得到的後驗機率，可以直接當作第二次檢驗的先驗機率。例如盛行率 $1\\%$ 連驗兩次獨立陽性，勝算變成 $\\frac{1}{99} \\times 9.5 \\times 9.5 \\approx 0.912$，患病機率從 $1\\% \\to 8.76\\% \\to 47.7\\%$！',
+},
+],
+},
+},
+{
+stage: '第三代（認知陷阱與悖論）：基礎率謬誤、檢察官謬誤與蒙提霍爾三門問題',
+question: '為什麼人類直覺經常在條件機率題目上慘遭滑鐵盧？',
+breakthrough: '因為人腦習慣只看「眼前的鮮明證據（概似度）」而忘記「原本的背景比例（先驗基礎率）」，或把 $P(E \\mid H)$ 跟 $P(H \\mid E)$ 倒置！',
+deepDive: {
+title: '三大經典貝氏思維案例一次破解',
+diagramType: 'bayes-flow',
+diagramCaption: '遇到違反直覺的機率謎題時，問自己兩個問題：① 原本的先驗比例是多少？② 新動作提供了什麼條件證據？',
+concepts: [
+{
+term: '1. 基礎率忽略（Base Rate Fallacy）',
+plainExplain: '看到試劑準確率 $95\\%$ 就以為陽性一定有病，卻忽略罕見病只有 $1\\%$，導致 $99\\%$ 健康人產生的偽陽性遠超過真陽性。',
+},
+{
+term: '2. 檢察官謬誤（Prosecutor\'s Fallacy）',
+plainExplain: '誤把「無辜者剛好符合 DNA 的機率 $P(E \\mid \\text{無辜}) = 10^{-6}$」說成「符合 DNA 的嫌犯是無辜的機率 $P(\\text{無辜} \\mid E) = 10^{-6}$」，忽略了龐大人口基數。',
+},
+{
+term: '3. 蒙提霍爾三門問題（Monty Hall Problem）',
+plainExplain: '三扇門只有一扇有車，你選門 A 後，**知情的主持人**故意打開沒車的門 B。這是一筆強烈新證據：若車在 A，主持人開 B 機率為 $\\frac{1}{2}$；若車在 C，主持人被迫開 B 機率為 $1$（貝氏因子 $2:1$）！故換門 C 中獎機率從 $\\frac{1}{3}$ 升為 $\\frac{2}{3}$！',
+},
+],
+},
+},
+{
+stage: '第四代（二戰圖靈解密 → 現代 AI）：貝氏思維如何驅動當代科技？',
+question: '貝氏定理除了算醫學篩檢，在現代電腦與人工智慧中還有多大威力？',
+breakthrough: '二戰時艾倫・圖靈（Alan Turing）靠貝氏更新法大幅加速破解德軍恩尼格瑪（Enigma）密碼；如今從垃圾郵件過濾、自駕車定位到機器學習超參數調校，全都是貝氏思想的化身！',
+deepDive: {
+title: '現代世界四大貝氏應用場景',
+diagramType: 'bayes-flow',
+diagramCaption: '只要系統需要在「不確定環境」中隨新資料即時修正判斷，背後幾乎都藏著貝氏引擎。',
+concepts: [
+{
+term: '1. 垃圾郵件過濾（Naive Bayes 樸素貝氏分類器）',
+plainExplain: '將信件中的每個關鍵字（如「免費」、「中獎」）視為獨立證據，把先驗垃圾郵件勝算連乘各關鍵字的貝氏因子，毫秒內分類垃圾信。',
+},
+{
+term: '2. 機器人與自駕車定位（貝氏濾波器 / 卡爾曼濾波）',
+plainExplain: '先用車速預測下一秒位置（先驗），再用 GPS 與光達雷射掃描（新證據）做貝氏更新，濾除雜訊精準鎖定車身座標。',
+},
+{
+term: '3. AI 貝氏最佳化與醫療臨床決策',
+plainExplain: '在昂貴實驗或大型 AI 模型調參時，利用後驗不確定性自動挑選出下一個最有資訊量的實驗點（Bayesian Optimization），大幅節省成本。',
+},
+],
+},
+},
+],
+methodComparison: BAYES_PARADIGM_ZH,
+strategyTrainer: BAYES_TRAINER_ZH,
 definition: '若 $P(B) > 0$，條件機率定義為 $P(A|B) = \\frac{P(A \\cap B)}{P(B)}$。若 $\\{D, D^c\\}$ 構成樣本空間分割，則貝氏定理給出 $P(D|+) = \\frac{P(+|D)P(D)}{P(+)}$。',
 formulas: [
 {
-name: '全機率定理與貝氏定理',
+name: '全機率定理與貝氏定理（機率形式）',
 latex: 'P(D \\mid +) = \\frac{P(+ \\mid D)P(D)}{P(+ \\mid D)P(D) + P(+ \\mid D^c)P(D^c)}',
 variables: [
-'$P(D)$：疾病盛行率（事前機率，代表還沒驗之前患病的比例）',
-'$P(+ \\mid D)$：敏感度（Sensitivity，真有病時測出陽性的機率）',
+'$P(D)$：疾病盛行率（先驗機率 Prior，代表還沒驗之前患病的比例）',
+'$P(+ \\mid D)$：敏感度（Sensitivity / 概似度 Likelihood，真有病時測出陽性的機率）',
 '$P(- \\mid D^c)$：特異度（Specificity，沒病時測出陰性的機率；故偽陽性率 $P(+ \\mid D^c) = 1 - \\text{特異度}$）',
 ],
 conditions: '分母 $P(+) > 0$；各條件事件必須構成互斥且窮舉的分割（$P(D) + P(D^c) = 1$）。',
 commonMisuse: '直接把敏感度 $P(+|D)$ 當成陽性預測值 $P(D|+)$。',
+},
+{
+name: '貝氏勝算形式與貝氏因子（Odds Form & Bayes Factor）',
+latex: '\\frac{P(H \\mid E)}{P(H^c \\mid E)} = \\underbrace{\\frac{P(E \\mid H)}{P(E \\mid H^c)}}_{\\text{貝氏因子 } BF\\ (LR^+)} \\times \\frac{P(H)}{P(H^c)}',
+variables: [
+'$\\frac{P(H)}{P(H^c)}$：先驗勝算（Prior Odds）',
+'$BF = \\frac{P(E \\mid H)}{P(E \\mid H^c)}$：貝氏因子（在醫學篩檢中稱為陽性概似比 $LR^+$）',
+'$\\frac{P(H \\mid E)}{P(H^c \\mid E)}$：後驗勝算（Posterior Odds；轉回機率為 $\\frac{\\text{Odds}}{1 + \\text{Odds}}$）',
+],
+conditions: '$P(E \\mid H^c) > 0$ 且 $P(H^c) > 0$；進行多次獨立檢驗（序列更新）時，直接連乘各次貝氏因子即可！',
+commonMisuse: '把「勝算 Odds $= \\frac{p}{1-p}$」直接當成「機率 $p$」忘記轉換（例如勝算 $1:1$ 代表機率 $50\\%$，不是 $100\\%$）。',
 },
 ],
 geometricMeaning: '可用「樹狀圖」或「1000 人列聯表」視覺化：條件機率 $P(D|+)$ 就是把分母縮小到「陽性那一直欄」，再看真陽性佔其中的比例。',
@@ -79,6 +178,35 @@ steps: [
 ],
 answer: '約 $8.76\\%$',
 verificationNote: '以 10,000 人檢驗：真陽性 $95$ 人、偽陽性 $990$ 人，$95 / (95+990) \\approx 8.76\\%$，結果一致。',
+},
+{
+id: 'ex-bayes-2',
+category: 'biomedical',
+title: '進階實戰：序列貝氏更新與勝算比（連驗兩次獨立快篩皆陽性）',
+problem: '承上題（盛行率 $1\\%$、敏感度 $95\\%$、特異度 $90\\%$），若該名受檢者在第一次陽性後，又進行第二次**條件獨立**的同款檢驗且再度呈陽性，此時實際患病機率飆升至多少？',
+given: '先驗勝算 $= \\frac{0.01}{0.99} = \\frac{1}{99}$，每次檢驗陽性概似比 $LR^+ = \\frac{0.95}{0.10} = 9.5$',
+find: '$P(D \\mid +, +)$',
+steps: [
+{ expression: 'LR^+ = \\frac{P(+ \\mid D)}{P(+ \\mid D^c)} = \\frac{0.95}{1 - 0.90} = 9.5', reason: '算出單次陽性證據的貝氏因子（每次陽性讓患病勝算乘以 $9.5$ 倍）。' },
+{ expression: '\\text{後驗勝算} = \\frac{1}{99} \\times 9.5 \\times 9.5 = \\frac{90.25}{99} \\approx 0.9116', reason: '兩次獨立檢驗直接連乘兩次貝氏因子（等價於把第一次後驗 $8.76\\%$ 當作第二次先驗）。' },
+{ expression: 'P(D \\mid +, +) = \\frac{90.25}{90.25 + 99} = \\frac{90.25}{189.25} \\approx 0.4769\\ (47.7\\%)', reason: '用 $p = \\frac{\\text{Odds}}{1+\\text{Odds}}$ 把後驗勝算轉回機率！' },
+],
+answer: '約 $47.7\\%$',
+verificationNote: '看見「序列更新」的威力了嗎？一次陽性只有 $8.76\\%$，兩次獨立陽性立刻躍升到 $47.7\\%$，若做第三次獨立陽性更會衝上 $89.6\\%$！',
+},
+{
+id: 'ex-bayes-3',
+category: 'course_style',
+title: '現代 AI 應用：樸素貝氏（Naive Bayes）垃圾郵件過濾器',
+problem: '某信箱收到垃圾郵件的基礎比例為 $20\\%$。統計顯示關鍵字「免費中獎」出現在 $70\\%$ 的垃圾郵件中，但只出現在 $5\\%$ 的正常信件中。若一封新郵件包含「免費中獎」，它是垃圾郵件的機率為何？',
+given: '$P(S) = 0.20$，$P(W \\mid S) = 0.70$，$P(W \\mid S^c) = 0.05$',
+find: '$P(S \\mid W)$',
+steps: [
+{ expression: 'P(W) = P(W \\mid S)P(S) + P(W \\mid S^c)P(S^c) = 0.70(0.20) + 0.05(0.80) = 0.14 + 0.04 = 0.18', reason: '算出所有信件出現「免費中獎」的總機率。' },
+{ expression: 'P(S \\mid W) = \\frac{0.14}{0.18} = \\frac{7}{9} \\approx 77.8\\%', reason: '套用貝氏定理更新：原本只有 $20\\%$ 可能是垃圾信，看到關鍵字後瞬間飆升到 $77.8\\%$！' },
+],
+answer: '$\\frac{7}{9} \\approx 77.8\\%$',
+verificationNote: '用勝算比驗算：先驗勝算 $\\frac{0.2}{0.8} = \\frac{1}{4}$，貝氏因子 $\\frac{0.70}{0.05} = 14$，後驗勝算 $= \\frac{14}{4} = 3.5$，轉機率 $\\frac{3.5}{4.5} = \\frac{7}{9}$ 完全一致！',
 },
 ],
 symbolRules: [
@@ -197,6 +325,25 @@ steps: [
 ],
 commonMistake: '分母忘記乘以 $P(D^c) = 0.9$。',
 hints: ['先算出真陽性比例 $0.8 \\times 0.1$ 與偽陽性比例 $0.1 \\times 0.9$。', '把真陽性除以（真陽性＋偽陽性）。'],
+sourceType: 'self_authored',
+},
+{
+id: 'prac-bayes-3',
+questionType: '概念辨識',
+difficulty: 'L2',
+prompt: '已知某疾病先驗機率 $P(D) = 10\\%$（先驗勝算 $1:9$），一項檢測的陽性概似比（貝氏因子）$LR^+ = \\frac{P(+\\mid D)}{P(+\\mid D^c)} = 9$。利用貝氏勝算形式，測出陽性後的患病機率 $P(D \\mid +)$ 等於多少百分比？',
+given: '先驗勝算 $= \\frac{1}{9}$，$LR^+ = 9$',
+find: '$P(D \\mid +)$（百分比）',
+numericAnswer: 50,
+tolerance: 0.1,
+answerDisplay: '$50\\%$',
+strategy: '先算後驗勝算 $= LR^+ \\times \\text{先驗勝算}$，再用 $p = \\frac{\\text{Odds}}{1+\\text{Odds}}$ 轉成機率。',
+steps: [
+{ expression: '\\text{後驗勝算} = 9 \\times \\frac{1}{9} = 1\\ (\\text{即 } 1:1)', reason: '套用貝氏勝算形式。' },
+{ expression: 'P(D \\mid +) = \\frac{1}{1 + 1} = 0.5 = 50\\%', reason: '勝算 $1:1$ 代表有病與沒病各佔一半，即 $50\\%$。' },
+],
+commonMistake: '算出後驗勝算 $= 1$ 就誤以為機率是 $100\\%$！',
+hints: ['後驗勝算 $= \\text{貝氏因子} \\times \\text{先驗勝算} = 9 \\times \\frac{1}{9}$。', '勝算 $1:1$ 轉回機率的公式是 $\\frac{\\text{Odds}}{1 + \\text{Odds}}$。'],
 sourceType: 'self_authored',
 },
 ],

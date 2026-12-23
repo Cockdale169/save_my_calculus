@@ -1,4 +1,5 @@
 import { KnowledgeNode } from '../../types/curriculum';
+import { EULER_VS_NEWTON_EN, EULER_VS_NEWTON_TRAINER_EN } from '../comparisons/eulerVsNewton';
 
 export const c2OdeLogisticEuler: KnowledgeNode = {
   id: 'C2-ODE-LOGISTIC-EULER',
@@ -33,21 +34,48 @@ export const c2OdeLogisticEuler: KnowledgeNode = {
     },
     mathEvolution: [
       {
-        stage: 'Generation 1: Malthusian Exponential Growth ($N\'=rN$)',
+        stage: '1798 · Generation 1: Malthusian Exponential Growth ($N\'=rN$)',
         question: 'How does a population grow if resources are unlimited?',
         breakthrough: 'The growth rate is proportional to the current population, yielding $N(t)=N_0 e^{rt}$—but in the long run it explodes unrealistically.',
       },
       {
-        stage: 'Generation 2: Logistic Growth (Adding Environmental Limit $K$)',
+        stage: '1838 · Generation 2: Verhulst Logistic Growth (Adding Carrying Capacity $K$)',
         question: 'How do we make growth automatically brake when resources are finite?',
-        breakthrough: 'Multiply by the braking factor $(1 - N/K)$ so the growth rate vanishes as $N \\to K$, producing a realistic S-shaped curve.',
+        breakthrough: 'Belgian mathematician Pierre François Verhulst multiplied by the braking factor $(1 - N/K)$ so the growth rate vanishes as $N \\to K$, producing a realistic S-shaped curve.',
       },
       {
-        stage: 'Generation 3: Euler\'s Method (Starting Point for Numerical Simulation)',
-        question: 'What if a complex biological ODE has no closed-form formula at all?',
-        breakthrough: 'Approximate step by step along tangent lines: $N_{n+1} = N_n + \\Delta t \\cdot f(N_n)$, enabling computers to simulate virtually any complex system!',
+        stage: "1768–Present · Generation 3: Euler's Method (From Institutionum Calculi Integralis to Modern Simulation)",
+        question: 'What if a complex biological ODE (e.g., interacting species or time-varying parameters) has no closed-form formula at all?',
+        breakthrough: 'Back in 1768, Leonhard Euler introduced the tangent-line stepping method in Institutionum calculi integralis: $N_{n+1} = N_n + \\Delta t \\cdot f(t_n, N_n)$—enabling computers to simulate virtually any complex system and paving the way for Improved Euler (Heun) and Runge–Kutta (RK4) solvers!',
+        deepDive: {
+          title: "Deriving Euler's Method (Difference Quotient & First-Order Taylor) & Stability",
+          diagramType: 'euler-steps',
+          diagramCaption: 'Slice continuous time into steps $\\Delta t$, march along the local tangent slope $f(t_n, N_n)$ at each step, and chain the segments to trace the true S-shaped curve.',
+          concepts: [
+            {
+              term: '1. Derivation A (Derivative Definition / Forward Difference)',
+              plainExplain: 'From $\\frac{dN}{dt}\\big|_{t_n} = \\lim_{\\Delta t \\to 0} \\frac{N(t_n+\\Delta t) - N(t_n)}{\\Delta t}$, take a small step $\\Delta t$, substitute $N\'(t_n) = f(t_n, N_n)$, and rearrange to obtain $N_{n+1} = N_n + \\Delta t \\cdot f(t_n, N_n)$.',
+              formula: 'N_{n+1} = N_n + \\Delta t \\cdot f(t_n, N_n)',
+            },
+            {
+              term: '2. Derivation B (Linear Approximation / First-Order Taylor Expansion)',
+              plainExplain: 'Expand the true solution: $N(t_n + \\Delta t) = N(t_n) + N\'(t_n)\\Delta t + \\frac{1}{2}N\'\'(\\xi)(\\Delta t)^2$. Dropping $O((\\Delta t)^2)$ terms yields Euler\'s formula with $O((\\Delta t)^2)$ local error and $O(\\Delta t)$ global error.',
+              formula: "N(t_n + \\Delta t) \\approx N(t_n) + N'(t_n)\\Delta t = N_n + \\Delta t \\cdot rN_n\\left(1 - \\frac{N_n}{K}\\right)",
+            },
+            {
+              term: '3. Why Does a Large Step Size Oscillate?',
+              plainExplain: 'The logistic curve flips concavity at $N=K/2$. When $r\\Delta t \\ge 2$, a single tangent step overshoots $K$ and bounces back, creating artificial numerical oscillations!',
+            },
+          ],
+          miniExample: {
+            prompt: 'Take one derived step for $N\' = 0.5N(1-N/100)$, $N(0)=20$, $\\Delta t=1$:',
+            walkthrough: 'Local slope $f(20) = 0.5(20)(0.8) = 8$, so $N_1 = N_0 + \\Delta t \\cdot f(20) = 20 + 1 \\cdot 8 = 28$.',
+          },
+        },
       },
     ],
+    methodComparison: EULER_VS_NEWTON_EN,
+    strategyTrainer: EULER_VS_NEWTON_TRAINER_EN,
     definition: 'The autonomous first-order differential equation $\\frac{dN}{dt} = rN\\left(1 - \\frac{N}{K}\\right)$, where $r > 0$ is the intrinsic growth rate, $K > 0$ is the carrying capacity, and $N(0) = N_0 \\ge 0$ is the initial condition.',
     formulas: [
       {

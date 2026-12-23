@@ -1,4 +1,5 @@
 import { KnowledgeNode } from '../../types/curriculum';
+import { EULER_VS_NEWTON_EN, EULER_VS_NEWTON_TRAINER_EN } from '../comparisons/eulerVsNewton';
 
 export const c1NewtonMethod: KnowledgeNode = {
   id: 'C1-NEWTON-METHOD',
@@ -72,6 +73,8 @@ export const c1NewtonMethod: KnowledgeNode = {
         },
       ],
     },
+    methodComparison: EULER_VS_NEWTON_EN,
+    strategyTrainer: EULER_VS_NEWTON_TRAINER_EN,
     definition:
       "To find a root of $f(x) = 0$ starting from an initial guess $x_0$, whenever $f'(x_n) \\neq 0$, Newton's Method defines the iterative sequence $x_{n+1} = x_n - \\frac{f(x_n)}{f'(x_n)}$.",
     formulas: [

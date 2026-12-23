@@ -1,0 +1,388 @@
+import { KnowledgeNode } from '../../types/curriculum';
+import {
+  WASHER_VS_SHELL_EN,
+  WASHER_VS_SHELL_TRAINER_EN,
+} from '../comparisons/washerVsShell';
+
+export const c1VolumeWasherShell: KnowledgeNode = {
+  id: 'C1-VOLUME-WASHER-SHELL',
+  moduleId: 'M06',
+  title: 'Volumes of Revolution: Washer Method & Cylindrical Shell Method',
+  englishTitle: 'Volumes of Revolution: Washer Method & Cylindrical Shell Method',
+  courseTags: ['C1', 'APP'],
+  weeks: { C1: [15] },
+  priority: 'P0',
+  difficulty: 'L3',
+  prerequisites: ['C1-INTEGRAL-FTC', 'C1-INTEGRAL-TECHNIQUES'],
+  related: ['C1-INTEGRAL-FTC', 'C2-MULTIVAR-PARTIAL-DOUBLE'],
+  nextNodes: ['C2-IMPROPER-INTEGRAL'],
+  learningObjectives: [
+    'Visualize 3D solids step by step: strips perpendicular to the axis form Washers (hollow rings), while strips parallel to the axis form Cylindrical Shells (unrolled flat slabs)',
+    'Master the Washer formula V = π ∫ (R² - r²) dx (including shifted axes like y = -1) without falling for the (R-r)² trap',
+    'Master the Shell formula V = 2π ∫ r·h dx and know when Shell beats Washer by avoiding inverting x(y)',
+  ],
+  contentStatus: 'verified',
+  sections: {
+    oneLineSummary:
+      'Spin a 2D region to create a 3D solid: slice **perpendicular** to the axis for the **Washer Method** $\\int \\pi(R^2-r^2)\\,dx$; slice **parallel** to the axis for the **Shell Method** (cut & unroll!) $\\int 2\\pi r \\cdot h\\,dx$.',
+    problemSolved:
+      'Real-world vases, vascular stents, centrifuge tubes, and nozzles are hollow solids of revolution with no simple elementary volume formula. Washer and Shell integration slice them into rings or onion layers to find exact 3D volumes!',
+    intuition:
+      'There are two ways to slice an onion: (1) **Cross-cut (Washer)**: slice perpendicular to the center axis into hollow rings—each volume is $(\\text{Outer Disk} - \\text{Inner Hole}) \\times \\text{thickness}$; (2) **Peel layers (Shell)**: peel thin cylindrical walls parallel to the axis, then **cut and unroll** each cylinder into a flat rectangular slab of length $2\\pi r$, height $h$, and thickness $dx$!',
+    juniorGuide: {
+      analogyTitle: '"Slicing Hollow Donuts (Washer)" vs. "Unrolling Paper Towels (Shell)"!',
+      analogyStory:
+        'Struggling to picture 3D volumes? Forget memorizing formulas: (1) **Washer Method** = slicing a hollow donut into thin rings, where each ring is big disk minus hole $\\pi R^2 - \\pi r^2$ times thickness $dx$; (2) **Shell Method** = peeling one thin layer off a paper-towel roll and laying it flat on a desk: length = circumference $2\\pi r$, height = $h$, thickness = $dx$, so box volume = $2\\pi r h\\,dx$!',
+      visualType: 'area',
+      stepByStepDecode: [
+        { symbol: '$\\pi(R^2 - r^2)\\,dx$', plainMeaning: 'Washer: outer disk area $\\pi R^2$ minus inner hole area $\\pi r^2$, times thin width $dx$' },
+        { symbol: '$2\\pi r \\cdot h \\cdot dx$', plainMeaning: 'Shell: unrolled cylinder slab of length $2\\pi r$, height $h$, and thickness $dx$' },
+      ],
+    },
+    symbolRules: [
+      {
+        symbol: '$R(x)$ (Outer Radius) & $r(x)$ (Inner Radius)',
+        readAs: 'Distance from rotation axis to farther curve $R$ and closer curve $r$',
+        grammarRule: 'Always measure distance **to the axis of rotation**! For a shifted axis $y = c$, the radius is $|y - c|$.',
+        metaphor: 'Ring area is outer disk $\\pi R^2$ minus inner hole $\\pi r^2$—never $\\pi(R-r)^2$!',
+        avoidConfusion: 'When the region touches the axis with no hole ($r=0$), Washer reduces to the Disk Method $\\pi R^2\\,dx$.',
+      },
+      {
+        symbol: '$2\\pi r \\cdot h \\cdot dx$ (Three Ingredients of a Shell)',
+        readAs: 'Circumference $2\\pi r$ times shell height $h$ times wall thickness $dx$',
+        grammarRule: 'Strip is **parallel** to the axis: rotating around the $y$-axis gives $r = x$, $h = y_{\\text{top}} - y_{\\text{bottom}}$, thickness $dx$.',
+        metaphor: 'Cut a soup-can label vertically and lay it flat: length $2\\pi r$, height $h$, thickness $dx$.',
+        avoidConfusion: 'For an off-center vertical axis $x = c$, the radius is $|x - c|$, not $x$!',
+      },
+    ],
+    visualSteps: [
+      {
+        stepTitle: 'Step 1: Sketch the 2D Region, Rotation Axis & Bounds $[a, b]$',
+        metaphor: 'Find where the boundary curves intersect to lock in your integration limits.',
+        appliedExample: '$y=\\sqrt{x}$ and $y=x^2$ intersect at $x=0$ and $x=1$, rotated around the $x$-axis.',
+        diagramType: 'observe',
+        formulaHint: 'Solve $f(x)=g(x)$ for intersection bounds',
+      },
+      {
+        stepTitle: 'Step 2: Choose Strip Orientation — Perpendicular (Washer) or Parallel (Shell)',
+        metaphor: 'Want to keep $dx$ without inverting $x(y)$? Horizontal axis $\\to$ Washer; vertical axis $\\to$ Shell!',
+        appliedExample: 'Around $x$-axis $\\Rightarrow$ Washer; around $y$-axis $\\Rightarrow$ Shell.',
+        diagramType: 'split',
+        formulaHint: 'Strip $\\perp$ axis $\\to$ Washer; Strip $\\parallel$ axis $\\to$ Shell',
+      },
+      {
+        stepTitle: 'Step 3: Spin One Strip in 3D & Write $dV$',
+        metaphor: 'Washer needs $(R, r)$; Shell needs $(r, h)$ and unrolls flat! (Open the Interactive Lab to drag in 3D and click Steps 1–4!)',
+        appliedExample: 'Washer: $dV = \\pi(R^2-r^2)dx$; Shell: $dV = 2\\pi r h\\,dx$.',
+        diagramType: 'transform',
+        formulaHint: 'Adjust radii if the rotation axis is shifted ($y=c$ or $x=c$)!',
+      },
+      {
+        stepTitle: 'Step 4: Integrate & Sanity-Check Positive Volume',
+        metaphor: 'Stack infinitely many washers or shells from $a$ to $b$ and confirm $V > 0$.',
+        appliedExample: '$V = \\pi\\int_0^1 (x - x^4)\\,dx = \\frac{3\\pi}{10} > 0$.',
+        diagramType: 'verify',
+        formulaHint: 'A negative answer means you flipped top/bottom or outer/inner!',
+      },
+    ],
+    mathEvolution: [
+      {
+        stage: 'Generation 1 (Archimedes & 1635 Cavalieri\'s Principle): Slicing Solids into Cross-Sections',
+        question: 'How do we compute the volume of curved hollow solids like vases or barrels?',
+        breakthrough:
+          'Cavalieri showed that slicing a 3D solid into thin cross-sections $A(x)$ gives $V = \\int_a^b A(x)\\,dx$. Disk and Washer methods directly apply $A(x) = \\pi(R^2 - r^2)$!',
+        deepDive: {
+          title: '3D Geometry Side-by-Side: Washer (Slice ⊥ Axis) vs. Shell (Unroll Cylinder ∥ Axis)',
+          diagramType: 'washer-shell-3d',
+          diagramCaption: 'Left: slicing perpendicular to the axis produces hollow washers $\\pi(R^2-r^2)dx$. Right: revolving a parallel strip forms a thin cylinder that cuts & unrolls into a flat $2\\pi r \\cdot h \\cdot dx$ slab!',
+          concepts: [
+            {
+              term: '1. Why $\\pi(R^2 - r^2)$ and NOT $\\pi(R - r)^2$?',
+              plainExplain: 'A washer is an outer disk ($\\pi R^2$) with a concentric hole ($\\pi r^2$) punched out! For $R=3, r=2$, true ring area is $9\\pi - 4\\pi = 5\\pi$, whereas $(3-2)^2\\pi = 1\\pi$ is off by 5×!',
+              formula: 'dV_{\\text{washer}} = \\pi\\left([R(x)]^2 - [r(x)]^2\\right)dx',
+            },
+            {
+              term: '2. Where Does $2\\pi r$ Come From in the Shell Method?',
+              plainExplain: 'Cut a thin cylindrical shell vertically and flatten it into a rectangular slab: length = circumference $2\\pi r$, height = $h(x)$, thickness = $dx$, so $dV = 2\\pi r(x) h(x)\\,dx$!',
+              formula: 'dV_{\\text{shell}} = 2\\pi r(x) \\cdot h(x)\\,dx',
+            },
+          ],
+          miniExample: {
+            prompt: 'Sanity check on a solid cylinder (radius $R$, height $H$):',
+            walkthrough: 'Disks along height: $\\int_0^H \\pi R^2\\,dy = \\pi R^2 H$. Shells along radius: $\\int_0^R 2\\pi x H\\,dx = 2\\pi H[\\frac{x^2}{2}]_0^R = \\pi R^2 H$—identical!',
+          },
+        },
+      },
+      {
+        stage: 'Generation 2 (Cylindrical Shells): Escaping Impossible Inverses $x(y)$',
+        question: 'When rotating $y = 2x - x^2$ or $y = \\sin(x^2)$ around the $y$-axis, inverting for $x(y)$ in the Washer Method gets stuck—what is the fix?',
+        breakthrough:
+          'Slice **parallel** to the rotation axis instead! Cylindrical Shells let you keep integrating in $dx$ around vertical axes without ever inverting the equation!',
+      },
+    ],
+    methodComparison: WASHER_VS_SHELL_EN,
+    strategyTrainer: WASHER_VS_SHELL_TRAINER_EN,
+    definition:
+      'Revolving a 2D region $360^\\circ$ around an axis produces a 3D solid of revolution: with cross-sections perpendicular to the axis, the **Washer Method** gives $V = \\pi\\int_a^b (R^2 - r^2)\\,dx$; with strips parallel to the axis, the **Cylindrical Shell Method** gives $V = 2\\pi\\int_a^b r(x)h(x)\\,dx$.',
+    formulas: [
+      {
+        name: 'General Cross-Sectional Slicing (Lecture 13 Master Formula!)',
+        latex: 'V = \\lim_{\\|P\\| \\to 0} \\sum_{i=1}^n A(x_i^*)\\Delta x_i = \\int_a^b A(x)\\,dx',
+        variables: ['$A(x)$: cross-sectional area perpendicular to the $x$-axis at $x$ (disks, washers, squares, triangles!)'],
+        conditions: '$A(x)$ is continuous on $[a, b]$. Disk and Washer methods are special cases where $A(x)$ is a circle/ring.',
+        commonMisuse: 'Using $\\pi R^2$ for non-circular solids (like square pyramids) instead of finding the true cross-section $A(x) = s(x)^2$!',
+      },
+      {
+        name: 'Washer Method (Slices ⊥ Axis)',
+        latex: 'V = \\pi \\int_a^b \\left([R(x)]^2 - [r(x)]^2\\right)dx \\qquad (\\text{horiz. axis}) \\qquad \\text{or} \\qquad V = \\pi \\int_c^d \\left([R(y)]^2 - [r(y)]^2\\right)dy \\qquad (\\text{vert. axis})',
+        variables: ['$R(x)$: outer radius (farther distance to axis)', '$r(x)$: inner radius (closer distance to axis; $0$ if no hole)'],
+        conditions: '$R \\ge r \\ge 0$ throughout; for a shifted axis $y = k$, use $|f(x) - k|$.',
+        commonMisuse: 'Writing $(R - r)^2$ instead of $R^2 - r^2$!',
+      },
+      {
+        name: 'Cylindrical Shell Method (Strips ∥ Axis)',
+        latex: 'V = 2\\pi \\int_a^b r(x)\\,h(x)\\,dx \\qquad (\\text{vert. axis}) \\qquad \\text{or} \\qquad V = 2\\pi \\int_c^d r(y)\\,h(y)\\,dy \\qquad (\\text{horiz. axis})',
+        variables: ['$r(x)$: shell radius (distance to axis: $x$ for $y$-axis, $|x-k|$ for $x=k$)', '$h(x)$: shell height (top minus bottom curve)'],
+        conditions: '$r(x) \\ge 0$ and $h(x) \\ge 0$; leading constant is $2\\pi$ (circumference), not $\\pi$!',
+        commonMisuse: 'Dropping the factor of $2$ or forgetting to shift the radius around $x = k$.',
+      },
+    ],
+    geometricMeaning:
+      'Washer stacks hollow donut slices along the axis; Shell nests concentric thin cylinders that unroll into $2\\pi r h\\,dx$ flat slabs. Open the Interactive Lab tab to rotate the 3D solids and step through Steps 1–4!',
+    solvingSteps: [
+      'Sketch the 2D region, mark the rotation axis, and solve for intersection bounds.',
+      'To keep $dx$: pick Washer for horizontal axes, Shell for vertical axes.',
+      'Write distances carefully: $(R, r)$ for Washer; $(r, h)$ for Shell.',
+      'Integrate and confirm the resulting volume is positive!',
+    ],
+    workedExamples: [
+      {
+        id: 'ex-vol-1',
+        category: 'basic',
+        title: 'Example 1 (Washer Standard): y = √x and y = x² Around the x-axis (In 3D Lab!)',
+        problem: 'Find the volume obtained by rotating the region bounded by $y = \\sqrt{x}$ and $y = x^2$ on $[0, 1]$ about the $x$-axis.',
+        given: 'Top $y = \\sqrt{x}$, bottom $y = x^2$, axis $y=0$',
+        find: 'Volume $V$',
+        steps: [
+          { expression: '\\sqrt{x} = x^2 \\implies x = 0,\\ 1', reason: 'Find intersection limits $[0, 1]$.' },
+          { expression: 'R(x) = \\sqrt{x}, \\qquad r(x) = x^2', reason: 'Identify outer and inner radii.' },
+          { expression: 'V = \\pi \\int_0^1 \\left((\\sqrt{x})^2 - (x^2)^2\\right)dx = \\pi \\left[\\frac{x^2}{2} - \\frac{x^5}{5}\\right]_0^1 = \\frac{3\\pi}{10}', reason: 'Square first, subtract, and integrate (approx. $0.9425$—check the 3D Lab!).' },
+        ],
+        answer: '$\\frac{3\\pi}{10}$',
+        verificationNote: 'Reasonable: strictly smaller than the enclosing cone ($\\pi/3 \\approx 1.047$).',
+      },
+      {
+        id: 'ex-vol-2',
+        category: 'course_style',
+        title: 'Example 2 (Shifted Axis Washer): Rotating About y = -1',
+        problem: 'Rotate the region between $y = x$ and $y = x^2$ on $[0, 1]$ about the line $y = -1$.',
+        given: 'Top $y = x$, bottom $y = x^2$, axis $y = -1$',
+        find: 'Volume $V$',
+        steps: [
+          { expression: 'R(x) = x - (-1) = x + 1, \\qquad r(x) = x^2 - (-1) = x^2 + 1', reason: 'Shift both radii by $+1$ to measure distance from $y=-1$.' },
+          { expression: 'R^2 - r^2 = (x + 1)^2 - (x^2 + 1)^2 = 2x - x^2 - x^4', reason: 'Expand squares and subtract.' },
+          { expression: 'V = \\pi \\int_0^1 (2x - x^2 - x^4)\\,dx = \\pi\\left(1 - \\frac{1}{3} - \\frac{1}{5}\\right) = \\frac{7\\pi}{15}', reason: 'Evaluate via FTC.' },
+        ],
+        answer: '$\\frac{7\\pi}{15}$',
+        verificationNote: 'Always shift the radius BEFORE squaring!',
+      },
+      {
+        id: 'ex-vol-3',
+        category: 'course_style',
+        title: 'Example 3 (Classic Shell): y = 2x - x² Around the y-axis (In 3D Lab!)',
+        problem: 'Rotate the region under $y = 2x - x^2$ above the $x$-axis about the $y$-axis.',
+        given: '$y = 2x - x^2$ on $[0, 2]$, axis $x=0$',
+        find: 'Volume $V$',
+        steps: [
+          { expression: '2x - x^2 = x(2 - x) = 0 \\implies x \\in [0, 2]', reason: 'Find $x$-intercepts (Washer in $dy$ would require messy $x = 1 \\pm \\sqrt{1-y}$—use Shell!).' },
+          { expression: 'r(x) = x, \\qquad h(x) = 2x - x^2', reason: 'Strip parallel to $y$-axis has radius $x$ and height $2x - x^2$.' },
+          { expression: 'V = 2\\pi \\int_0^2 x(2x - x^2)\\,dx = 2\\pi \\left[\\frac{2x^3}{3} - \\frac{x^4}{4}\\right]_0^2 = \\frac{8\\pi}{3}', reason: 'Integrate unrolled shell slabs (approx. $8.3776$—verify in 3D Lab!).' },
+        ],
+        answer: '$\\frac{8\\pi}{3}$',
+        verificationNote: 'Shell Method avoids inverting $y = 2x - x^2$ completely!',
+      },
+      {
+        id: 'ex-vol-4',
+        category: 'course_style',
+        title: 'Example 4 (Both Methods Cross-Check): Same Solid via Shell AND Washer',
+        problem: 'Rotate the region bounded by $y = x^2$, $x = 1$, and $y = 0$ about the $y$-axis using BOTH Shell ($dx$) and Washer ($dy$).',
+        given: '$y = x^2$ on $[0, 1]$, axis $y$-axis',
+        find: 'Volume $V$ by both methods',
+        steps: [
+          { expression: '\\text{[Shell in } dx\\text{]}\\ V = 2\\pi \\int_0^1 x(x^2)\\,dx = 2\\pi \\left[\\frac{x^4}{4}\\right]_0^1 = \\frac{\\pi}{2}', reason: 'Radius $x$, height $x^2$.' },
+          { expression: '\\text{[Washer in } dy\\text{]}\\ R(y)=1,\\ r(y)=\\sqrt{y} \\implies V = \\pi \\int_0^1 (1 - y)\\,dy = \\pi \\left[y - \\frac{y^2}{2}\\right]_0^1 = \\frac{\\pi}{2}', reason: 'Outer radius $1$, inner radius $\\sqrt{y}$—exact same answer $\\frac{\\pi}{2}$!' },
+        ],
+        answer: '$\\frac{\\pi}{2}$ by both methods',
+        verificationNote: 'Matches cylinder ($\\pi$) minus paraboloid bowl ($\\pi/2$) $= \\pi/2$!',
+      },
+      {
+        id: 'ex-vol-5',
+        category: 'course_style',
+        title: 'Example 5 (Lecture 13 Originals): Square Pyramid Slicing & Washer (y=x, y=x²)',
+        problem: '1) Derive the volume $\\frac{1}{3}a^2 h$ of a square-base pyramid (side $a$, height $h$, Lec 13 p.23); 2) Rotate the region between $y=x$ and $y=x^2$ about the $x$-axis (Lec 13 p.26).',
+        given: '1) Cross-section side $s = \\frac{ax}{h}$; 2) $R(x)=x, r(x)=x^2, x\\in[0,1]$',
+        find: 'Pyramid volume and washer volume',
+        steps: [
+          { expression: 'A(x) = s^2 = \\frac{a^2 x^2}{h^2} \\implies V = \\int_0^h \\frac{a^2 x^2}{h^2}\\,dx = \\frac{1}{3}a^2 h', reason: 'Use similar triangles to express square cross-section area $A(x)$ and integrate!' },
+          { expression: 'V = \\pi \\int_0^1 (x^2 - x^4)\\,dx = \\pi\\left[\\frac{x^3}{3} - \\frac{x^5}{5}\\right]_0^1 = \\frac{2\\pi}{15}', reason: 'Apply Washer Method $A(x)=\\pi(x^2-x^4)$ to obtain $\\frac{2\\pi}{15}$!' },
+        ],
+        answer: '1) $\\frac{1}{3}a^2 h$; 2) $\\frac{2\\pi}{15}$',
+        verificationNote: 'Likewise, integrating $A(x)=\\pi(r^2-x^2)$ from $-r$ to $r$ derives the sphere volume $\\frac{4}{3}\\pi r^3$ (Lec 13 p.22)!',
+      },
+    ],
+    commonErrors: [
+      {
+        title: 'Writing (R − r)² Instead of R² − r² in Washer Method',
+        wrongLatex: 'V = \\pi \\int_a^b (R(x) - r(x))^2\\,dx',
+        rightLatex: 'V = \\pi \\int_a^b \\left([R(x)]^2 - [r(x)]^2\\right)dx',
+        whyWrong: 'A ring is outer area $\\pi R^2$ minus inner hole area $\\pi r^2$, not a small disk of radius $R-r$!',
+        howToAvoid: 'Always square $R$ and $r$ separately before subtracting.',
+      },
+      {
+        title: 'Missing Factor of 2 or Unshifted Radius in Shell Method',
+        wrongLatex: 'V = \\pi \\int_a^b x \\cdot h(x)\\,dx',
+        rightLatex: 'V = 2\\pi \\int_a^b |x - c| \\cdot h(x)\\,dx',
+        whyWrong: 'Circumference is $2\\pi r$ (not $\\pi r$), and distance to axis $x=c$ is $|x-c|$!',
+        howToAvoid: 'Draw an arrow from the rotation axis to your strip to read the true radius.',
+      },
+    ],
+    quickReview: {
+      keyPoints: [
+        'Washer (slice $\\perp$ axis): $V = \\pi\\int (R^2 - r^2)\\,dx$ (horizontal axis) or $dy$ (vertical axis).',
+        'Shell (strip $\\parallel$ axis): $V = 2\\pi\\int r\\cdot h\\,dx$ (vertical axis) or $dy$ (horizontal axis).',
+        'To stay in $dx$: Washer around $x$-axis, Shell around $y$-axis!',
+      ],
+      whenToUse: 'Computing 3D volumes of revolution around any horizontal or vertical line.',
+      trapAlert: 'Washer uses $R^2 - r^2$ (never $(R-r)^2$); Shell uses $2\\pi$ (never $\\pi$)!',
+      decisionTreeKey: 'integral',
+      examPatterns: [
+        {
+          examType: 'Pattern A: Between Two Curves Around x-axis → Washer',
+          triggerWords: '"about the x-axis / about y = c"',
+          quickSteps: [
+            'Find bounds $[a, b]$ and distances $R, r$ to the axis.',
+            'Evaluate $V = \\pi\\int_a^b (R^2 - r^2)\\,dx$.',
+          ],
+          quickSample: {
+            problem: '$y=2$ and $y=1$ on $[0,3]$ about $x$-axis',
+            fastSolve: '$\\pi\\int_0^3 (2^2 - 1^2)\\,dx = 9\\pi$',
+            answer: '$9\\pi$',
+          },
+        },
+        {
+          examType: 'Pattern B: y=f(x) Around y-axis → Shell',
+          triggerWords: '"about the y-axis / Cylindrical Shells"',
+          quickSteps: [
+            'Keep $dx$! Set $r(x)=|x-c|$ and $h(x)=f_{\\text{top}} - f_{\\text{bottom}}$.',
+            'Evaluate $V = 2\\pi\\int_a^b r(x)h(x)\\,dx$.',
+          ],
+          quickSample: {
+            problem: '$y=x^2$ on $[0,2]$ about $y$-axis',
+            fastSolve: '$2\\pi\\int_0^2 x^3\\,dx = 8\\pi$',
+            answer: '$8\\pi$',
+          },
+        },
+      ],
+    },
+    practice: [
+      {
+        id: 'prac-vol-1',
+        questionType: '基本計算',
+        difficulty: 'L1',
+        prompt: 'Rotate the rectangle between $y = 2$ and $y = 1$ on $x \\in [0, 3]$ about the $x$-axis. If the volume is $k\\pi$, find $k$.',
+        given: '$R(x) = 2$, $r(x) = 1$, $x \\in [0, 3]$',
+        find: 'Coefficient $k$ in $k\\pi$',
+        numericAnswer: 9,
+        tolerance: 0.01,
+        answerDisplay: '$k = 9$ (volume $9\\pi$)',
+        strategy: 'Apply Washer Method $V = \\pi\\int_0^3 (2^2 - 1^2)\\,dx$.',
+        steps: [
+          { expression: 'V = \\pi \\int_0^3 (2^2 - 1^2)\\,dx = \\pi(3)(3) = 9\\pi', reason: '$2^2 - 1^2 = 3$, not $(2-1)^2 = 1$!' },
+        ],
+        commonMistake: 'Computing $(2-1)^2 \\cdot 3\\pi = 3\\pi$.',
+        hints: ['Use $\\pi\\int_a^b (R^2 - r^2)\\,dx$.', 'Compute $2^2 - 1^2 = 3$, then integrate from $0$ to $3$.'],
+        sourceType: 'self_authored',
+      },
+      {
+        id: 'prac-vol-2',
+        questionType: '基本計算',
+        difficulty: 'L2',
+        prompt: 'Rotate the region under $y = x^2$ on $x \\in [0, 2]$ **about the $y$-axis** using Cylindrical Shells. If the volume is $k\\pi$, find $k$.',
+        given: '$h(x) = x^2$, $r(x) = x$, $x \\in [0, 2]$',
+        find: 'Coefficient $k$ in $k\\pi$',
+        numericAnswer: 8,
+        tolerance: 0.01,
+        answerDisplay: '$k = 8$ (volume $8\\pi$)',
+        strategy: 'Apply Shell Method $V = 2\\pi\\int_0^2 x \\cdot x^2\\,dx$.',
+        steps: [
+          { expression: 'V = 2\\pi \\int_0^2 x^3\\,dx = 2\\pi\\left[\\frac{x^4}{4}\\right]_0^2 = 8\\pi', reason: 'Evaluate $2\\pi(4) = 8\\pi$.' },
+        ],
+        commonMistake: 'Forgetting the factor of $2$ in $2\\pi$.',
+        hints: ['Shell around the $y$-axis uses $2\\pi\\int_a^b x f(x)\\,dx$.', 'Integrate $2\\pi\\int_0^2 x^3\\,dx$.'],
+        sourceType: 'self_authored',
+      },
+      {
+        id: 'prac-vol-3',
+        questionType: '常見陷阱題',
+        difficulty: 'L2',
+        prompt: 'In the Washer Method with outer radius $R$ and inner radius $r$, why must we use $\\pi(R^2 - r^2)$ instead of $\\pi(R - r)^2$?',
+        given: 'Outer radius $R$, inner radius $r$ ($R > r > 0$)',
+        find: 'Geometric reason',
+        options: [
+          'A hollow ring has area equal to outer disk $\\pi R^2$ minus inner hole $\\pi r^2$, not a disk of radius $R-r$',
+          'They are algebraically equal',
+          'Because $R - r$ could be negative',
+          'Because Shell Method uses $(R-r)^2$',
+        ],
+        correctOptionIndex: 0,
+        answerDisplay: 'A hollow ring has area equal to outer disk $\\pi R^2$ minus inner hole $\\pi r^2$, not a disk of radius $R-r$',
+        strategy: 'Subtract the inner circle area from the outer circle area.',
+        steps: [
+          { expression: 'A_{\\text{ring}} = \\pi R^2 - \\pi r^2 = \\pi(R^2 - r^2) \\neq \\pi(R - r)^2', reason: 'Outer area minus inner hole area.' },
+        ],
+        commonMistake: 'Subtracting functions before squaring.',
+        hints: ['Test $R=3, r=2$: outer disk is $9\\pi$, inner hole is $4\\pi$, remainder is $5\\pi$.', 'Compare $5\\pi$ with $(3-2)^2\\pi = 1\\pi$!'],
+        sourceType: 'self_authored',
+      },
+      {
+        id: 'prac-vol-4',
+        questionType: '公式選擇與套用',
+        difficulty: 'L2',
+        prompt: 'To rotate the region under $y = \\sin(x^2)$ on $[0, \\sqrt{\\pi}]$ **about the $y$-axis**, which method is best?',
+        given: '$y = \\sin(x^2)$ on $[0, \\sqrt{\\pi}]$, rotated about $y$-axis',
+        find: 'Best method and reason',
+        options: [
+          'Shell Method: $2\\pi\\int_0^{\\sqrt{\\pi}} x\\sin(x^2)\\,dx$ avoids inverting $x(y)$ and solves instantly via $u=x^2$!',
+          'Washer Method: directly compute $\\pi\\int_0^{\\sqrt{\\pi}} \\sin^2(x^2)\\,dx$',
+          'Washer Method: invert $y=\\sin(x^2)$ into $x(y)$ and integrate $dy$',
+          'Neither method works analytically',
+        ],
+        correctOptionIndex: 0,
+        answerDisplay: 'Shell Method: $2\\pi\\int_0^{\\sqrt{\\pi}} x\\sin(x^2)\\,dx$ avoids inverting $x(y)$ and solves instantly via $u=x^2$!',
+        strategy: 'Shell around the $y$-axis preserves $dx$ and supplies the $x$ needed for $u = x^2$ substitution (exact volume $= 2\\pi$!).',
+        steps: [
+          { expression: 'V = 2\\pi \\int_0^{\\sqrt{\\pi}} x\\sin(x^2)\\,dx \\xrightarrow{u=x^2} \\pi \\int_0^{\\pi} \\sin u\\,du = 2\\pi', reason: 'Two-line $u$-substitution!' },
+        ],
+        commonMistake: 'Using the $x$-axis Washer formula for a $y$-axis rotation.',
+        hints: ['To keep $dx$ when rotating about the $y$-axis, use strips parallel to the $y$-axis.', 'Notice how the extra $x$ in $2\\pi x \\sin(x^2)$ sets up $u=x^2$!'],
+        sourceType: 'self_authored',
+      },
+    ],
+    visualization: {
+      labId: 'volume-3d',
+      title: 'Interactive 3D 4-Step Washer & Cylindrical Shell Lab',
+      learningGoal: 'Rotate 3D solids and step through Steps 1–4 to see hollow Washer rings and Cylindrical Shells cutting & unrolling into flat rectangular slabs!',
+      parameters: [
+        { name: 'Method Mode', meaning: 'Switch between Washer (y=√x, y=x² about x-axis) and Shell (y=2x-x² about y-axis)', range: 'Washer / Shell' },
+        { name: 'Steps 1–4', meaning: '2D Region → 3D Sweep → Isolate Washer / Unroll Shell Slab → Stack & Integrate', range: 'Step 1 ~ 4' },
+        { name: 'Slices n & Focus', meaning: 'Adjust slice density and inspect a single slice\'s R, r or r, h', range: '4 ~ 20' },
+      ],
+      visualMeaning: 'Drag to orbit the 3D camera; Step 3 in Shell Mode displays the cut-and-unrolled flat rectangular slab $2\\pi x \\cdot h(x) \\cdot dx$!',
+      explorationQuestions: [
+        'In Washer Step 3, drag the focus slider to watch outer radius R=√x and inner radius r=x² vary with x.',
+        'In Shell Step 3, match the red vertical cut line on the 3D cylinder with the unrolled flat slab below!',
+      ],
+      boundaryNote: 'Both Washer and Shell converge to the exact same 3D volume as the number of slices n → ∞.',
+    },
+  },
+};

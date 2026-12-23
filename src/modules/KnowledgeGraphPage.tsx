@@ -3,7 +3,22 @@ import { Link } from 'react-router-dom';
 import { NODE_MAP, NODE_SUMMARIES } from '../data/curriculumIndex';
 import { DecisionFlowchart } from '../components/DecisionFlowchart';
 export const KnowledgeGraphPage: React.FC = () => {
-const modulesOrder = ['M00', 'M01', 'M02', 'M03', 'M04', 'M05', 'M06', 'M07', 'M08', 'M09', 'M10', 'M11'];
+const modulesOrder = ['M00', 'M01', 'M02', 'M03', 'M04', 'M05', 'M06', 'M07', 'M08', 'M09', 'M10', 'M11', 'M12'];
+const MODULE_NAMES: Record<string, string> = {
+M00: '基礎邏輯與代數起點',
+M01: '高中核心函數與機率銜接',
+M02: '離散動態系統',
+M03: '極限與連續性',
+M04: '微分與連鎖律',
+M05: '導數應用與逼近法',
+M06: '積分與體積應用',
+M07: '微分方程式與相平面',
+M08: '多變數微積分',
+M09: '機率與貝氏推論',
+M10: '離散隨機變數',
+M11: '連續隨機變數',
+M12: '跨章節生醫整合',
+};
 return (
 <div>
 <div className="card">
@@ -18,22 +33,19 @@ const nodes = NODE_SUMMARIES.filter((n) => n.moduleId === mod);
 if (nodes.length === 0) return null;
 return (
 <div key={mod} className="card">
-<h3 style={{ marginTop: 0, color: 'var(--primary)' }}>模組 {mod}</h3>
+<h3 style={{ marginTop: 0, color: 'var(--primary)' }}>{MODULE_NAMES[mod] ?? mod}</h3>
 <div className="card-grid">
 {nodes.map((node) => (
 <div key={node.id} style={{ border: '1px solid var(--border)', borderRadius: 14, padding: '0.9rem', background: 'var(--surface-alt)' }}>
-<div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.4rem' }}>
+<div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.4rem', marginBottom: '0.45rem' }}>
 {node.contentStatus === 'verified' ? (
 <Link to={`/module/${node.id}`} style={{ fontWeight: 700 }}>{node.title}</Link>
 ) : (
 <strong>{node.title}</strong>
 )}
-<span className={`badge badge-${node.contentStatus}`}>
-{node.contentStatus === 'verified' ? 'MVP 已上線' : '規劃中'}
-</span>
-</div>
-<div style={{ fontSize: '0.8rem', color: 'var(--text-muted)', margin: '0.2rem 0 0.5rem' }}>
-{node.id} · {node.courseTags.join(', ')}
+{node.contentStatus !== 'verified' && (
+<span className={`badge badge-${node.contentStatus}`}>規劃中</span>
+)}
 </div>
 <div style={{ fontSize: '0.84rem' }}>
 <strong>先備前置：</strong>

@@ -265,6 +265,13 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
         {filteredModules.map((node) => {
           const isRead = progress.readNodes.includes(node.id);
           const isReview = progress.reviewQueue.includes(node.id);
+          const primaryTag = node.courseTags.includes('HS')
+            ? { cls: 'badge-hs', label: lang === 'en' ? 'HS Bridge' : '高中先備' }
+            : node.courseTags.includes('C1')
+            ? { cls: 'badge-c1', label: lang === 'en' ? 'Calculus I' : '微積分（一）' }
+            : node.courseTags.includes('C2')
+            ? { cls: 'badge-c2', label: lang === 'en' ? 'Calculus II' : '微積分（二）' }
+            : { cls: 'badge-app', label: lang === 'en' ? 'Biomed' : '生醫應用' };
           return (
             <div
               key={node.id}
@@ -273,12 +280,8 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
               style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}
             >
               <div>
-                <div style={{ display: 'flex', gap: '0.35rem', flexWrap: 'wrap', marginBottom: '0.6rem' }}>
-                  {node.courseTags.map((tag) => (
-                    <span key={tag} className={`badge badge-${tag.toLowerCase()}`}>{tag}</span>
-                  ))}
-                  <span className={`badge badge-${node.priority.toLowerCase()}`}>{node.priority}</span>
-                  <span className="badge badge-verified">verified</span>
+                <div style={{ display: 'flex', gap: '0.4rem', alignItems: 'center', marginBottom: '0.55rem' }}>
+                  <span className={`badge ${primaryTag.cls}`}>{primaryTag.label}</span>
                 </div>
                 <h3 style={{ margin: '0.2rem 0 0.25rem' }}>{lang === 'en' ? node.englishTitle : node.title}</h3>
                 <div style={{ fontSize: '0.81rem', color: 'var(--text-muted)', marginBottom: '0.55rem' }}>

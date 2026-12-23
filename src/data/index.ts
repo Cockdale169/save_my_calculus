@@ -1,7 +1,9 @@
 import { KnowledgeNode } from '../types/curriculum';
+import { hsSetTheory } from './nodes/hsSetTheory';
 import { hsDiagAlgebra } from './nodes/hsDiagAlgebra';
 import { hsExpLog } from './nodes/hsExpLog';
 import { hsFuncComposition } from './nodes/hsFuncComposition';
+import { hsExpectedValue } from './nodes/hsExpectedValue';
 import { hsTrigUnitCircle } from './nodes/hsTrigUnitCircle';
 import { c1CobwebEquilibria } from './nodes/c1CobwebEquilibria';
 import { c1LimitDerivativeIntuition } from './nodes/c1LimitDerivativeIntuition';
@@ -15,6 +17,7 @@ import { c1OdeIntroEuler } from './nodes/c1OdeIntroEuler';
 import { c1Antiderivative } from './nodes/c1Antiderivative';
 import { c1IntegralFtc } from './nodes/c1IntegralFtc';
 import { c1IntegralTechniques } from './nodes/c1IntegralTechniques';
+import { c1VolumeWasherShell } from './nodes/c1VolumeWasherShell';
 import { c2ImproperIntegral } from './nodes/c2ImproperIntegral';
 import { c2OdeLogisticEuler } from './nodes/c2OdeLogisticEuler';
 import { c2PhasePlaneNullclines } from './nodes/c2PhasePlaneNullclines';
@@ -24,10 +27,12 @@ import { c2RvDiscrete } from './nodes/c2RvDiscrete';
 import { c2RvContinuous } from './nodes/c2RvContinuous';
 import { appBiomedSynthesis } from './nodes/appBiomedSynthesis';
 export const VERIFIED_NODES: KnowledgeNode[] = [
+hsSetTheory,
 hsDiagAlgebra,
 hsExpLog,
 hsTrigUnitCircle,
 hsFuncComposition,
+hsExpectedValue,
 c1CobwebEquilibria,
 c1LimitDerivativeIntuition,
 c1LimitSqueeze,
@@ -40,6 +45,7 @@ c1OdeIntroEuler,
 c1Antiderivative,
 c1IntegralFtc,
 c1IntegralTechniques,
+c1VolumeWasherShell,
 c2ImproperIntegral,
 c2OdeLogisticEuler,
 c2PhasePlaneNullclines,

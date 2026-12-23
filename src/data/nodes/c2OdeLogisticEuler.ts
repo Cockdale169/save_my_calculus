@@ -1,4 +1,5 @@
 import { KnowledgeNode } from '../../types/curriculum';
+import { EULER_VS_NEWTON_ZH, EULER_VS_NEWTON_TRAINER_ZH } from '../comparisons/eulerVsNewton';
 export const c2OdeLogisticEuler: KnowledgeNode = {
 id: 'C2-ODE-LOGISTIC-EULER',
 moduleId: 'M07',
@@ -32,21 +33,48 @@ stepByStepDecode: [
 },
 mathEvolution: [
 {
-stage: '第一代：馬爾薩斯指數成長（$N\'=rN$）',
+stage: '1798 年第一代：馬爾薩斯指數成長（$N\'=rN$）',
 question: '假設資源無限，族群怎麼成長？',
 breakthrough: '成長率正比於現有數量，解出 $N(t)=N_0 e^{rt}$，但長期會無限暴衝不符現實。',
 },
 {
-stage: '第二代：羅吉斯成長（加入環境上限 $K$）',
+stage: '1838 年第二代：韋呂勒（Verhulst）羅吉斯成長（加入環境上限 $K$）',
 question: '資源有限時如何讓成長自己踩煞車？',
-breakthrough: '乘上煞車因子 $(1 - N/K)$，當 $N \\to K$ 時成長率自動歸零，形成真實的 S 型曲線。',
+breakthrough: '比利時數學家韋呂勒乘上煞車因子 $(1 - N/K)$，當 $N \\to K$ 時成長率自動歸零，形成真實的 S 型曲線。',
 },
 {
-stage: '第三代：歐拉法（數值電腦模擬的起點）',
-question: '遇到複雜生物 ODE 根本算不出公式解怎麼辦？',
-breakthrough: '改用切線一步一步往前逼近：$N_{n+1} = N_n + \\Delta t \\cdot f(N_n)$，讓計算機能模擬任何複雜系統！',
+stage: '1768 年～現代第三代：歐拉法（從《積分學原理》到電腦數值模擬）',
+question: '遇到複雜生物 ODE（例如多物種交互作用或隨時間變動的參數）根本算不出解析公式怎麼辦？',
+breakthrough: '歐拉早在 1768 年《積分學原理》就提出「切線折線步進法」：$N_{n+1} = N_n + \\Delta t \\cdot f(t_n, N_n)$，讓手算與電腦都能模擬任何複雜系統，並開啟了後世改進歐拉法（Heun）與龍格－庫塔法（RK4）的數值分析時代！',
+deepDive: {
+title: '歐拉法公式推導（差商近似 & 一階泰勒展開）與穩定性',
+diagramType: 'euler-steps',
+diagramCaption: '把連續時間切成間隔 $\\Delta t$，在每一步用當下切線斜率 $f(t_n, N_n)$ 往前推進一小段，串成折線逼近真實 S 型解曲線。',
+concepts: [
+{
+term: '1. 推導 A（導數定義／前向差分）',
+plainExplain: '由導數定義 $\\frac{dN}{dt}\\big|_{t_n} = \\lim_{\\Delta t \\to 0} \\frac{N(t_n+\\Delta t) - N(t_n)}{\\Delta t}$。取微小步長 $\\Delta t$ 並代入 $N\'(t_n) = f(t_n, N_n)$，移項即得 $N_{n+1} = N_n + \\Delta t \\cdot f(t_n, N_n)$。',
+formula: "N_{n+1} = N_n + \\Delta t \\cdot f(t_n, N_n)",
+},
+{
+term: '2. 推導 B（線性逼近／一階泰勒展開）',
+plainExplain: '對真實解展開：$N(t_n + \\Delta t) = N(t_n) + N\'(t_n)\\Delta t + \\frac{1}{2}N\'\'(\\xi)(\\Delta t)^2$。截斷二階以上餘項後即得歐拉法，單步誤差 $O((\\Delta t)^2)$、總誤差 $O(\\Delta t)$。',
+formula: "N(t_n + \\Delta t) \\approx N(t_n) + N'(t_n)\\Delta t = N_n + \\Delta t \\cdot rN_n\\left(1 - \\frac{N_n}{K}\\right)",
+},
+{
+term: '3. 步長過大為何會震盪？',
+plainExplain: '羅吉斯曲線有凹向反轉（反曲點在 $N=K/2$）；當 $r\\Delta t \\ge 2$ 時，切線一步跨太遠會衝過 $K$ 再反彈回來，產生真實生物不會發生的數值震盪！',
 },
 ],
+miniExample: {
+prompt: '對 $N\' = 0.5N(1-N/100)$、$N(0)=20$、$\\Delta t=1$ 用推導式走一步：',
+walkthrough: '切線斜率 $f(20) = 0.5(20)(0.8) = 8$，故 $N_1 = N_0 + \\Delta t \\cdot f(20) = 20 + 1 \\cdot 8 = 28$。',
+},
+},
+},
+],
+methodComparison: EULER_VS_NEWTON_ZH,
+strategyTrainer: EULER_VS_NEWTON_TRAINER_ZH,
 definition: '自治一階微分方程式 $\\frac{dN}{dt} = rN\\left(1 - \\frac{N}{K}\\right)$，其中 $r > 0$ 為內在成長率、$K > 0$ 為環境承載量（Carrying capacity），初始條件 $N(0) = N_0 \\ge 0$。',
 formulas: [
 {

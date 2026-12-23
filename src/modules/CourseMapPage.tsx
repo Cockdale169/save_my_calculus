@@ -156,9 +156,11 @@ setDraftDate(displayDate);
 ) : (
 <span style={{ color: 'var(--text-muted)' }}>{node.title}</span>
 )}
+{node.contentStatus !== 'verified' && (
 <span className={`badge badge-${node.contentStatus}`}>
-{node.contentStatus === 'verified' ? '已上線' : '規劃中'}
+規劃中
 </span>
+)}
 </div>
 ))}
 </div>

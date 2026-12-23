@@ -1,4 +1,5 @@
 import { KnowledgeNode } from '../../types/curriculum';
+import { EULER_VS_NEWTON_ZH, EULER_VS_NEWTON_TRAINER_ZH } from '../comparisons/eulerVsNewton';
 export const c1NewtonMethod: KnowledgeNode = {
 id: 'C1-NEWTON-METHOD',
 moduleId: 'M05',
@@ -58,6 +59,8 @@ stepByStepDecode: [
 { symbol: '$x_{n+1}$', plainMeaning: '沿切線落地後的下一輪更準猜測' },
 ],
 },
+methodComparison: EULER_VS_NEWTON_ZH,
+strategyTrainer: EULER_VS_NEWTON_TRAINER_ZH,
 definition: '欲求 $f(x) = 0$ 的根，給定初始猜測 $x_0$，若 $f\'(x_n) \\neq 0$，定義牛頓法迭代數列為 $x_{n+1} = x_n - \\frac{f(x_n)}{f\'(x_n)}$。',
 formulas: [
 {
