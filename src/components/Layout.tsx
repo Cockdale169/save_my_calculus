@@ -52,17 +52,19 @@ export const Layout: React.FC<LayoutProps> = ({ children, readNodes }) => {
   }, [location.pathname]);
 
   useEffect(() => {
+    const supportsScrollTimeline =
+      typeof CSS !== 'undefined' && typeof CSS.supports === 'function' && CSS.supports('animation-timeline', 'scroll()');
     let rafId = 0;
     const update = () => {
       rafId = 0;
       const doc = document.documentElement;
       const max = doc.scrollHeight - window.innerHeight;
-      const pct = max > 0 ? Math.min(100, (window.scrollY / max) * 100) : 0;
-      if (progressBarRef.current) {
-        progressBarRef.current.style.width = `${pct}%`;
-        progressBarRef.current.style.opacity = pct > 1 ? '1' : '0';
+      const ratio = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+      if (!supportsScrollTimeline && progressBarRef.current) {
+        progressBarRef.current.style.transform = `scaleX(${ratio})`;
+        progressBarRef.current.style.opacity = ratio > 0.01 ? '1' : '0';
       }
-      setShowBackTop((prev) => (prev === (pct > 12) ? prev : pct > 12));
+      setShowBackTop((prev) => (prev === (ratio > 0.12) ? prev : ratio > 0.12));
     };
     const onScroll = () => {
       if (!rafId) rafId = window.requestAnimationFrame(update);
@@ -81,7 +83,7 @@ export const Layout: React.FC<LayoutProps> = ({ children, readNodes }) => {
 
   return (
     <div className="app-shell">
-      <div ref={progressBarRef} className="reading-progress-bar" style={{ width: '0%', opacity: 0 }} />
+      <div ref={progressBarRef} className="reading-progress-bar" aria-hidden="true" />
 
       <header className="topbar">
         <div className="topbar-left">
